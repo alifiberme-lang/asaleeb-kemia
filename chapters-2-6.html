@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>باقي المنهج</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14162b;--card:#1f2240;--ink:#f4f3ff;--sun:#ffc94d;--mint:#3ddc97;--rose:#ff6b81;--sky:#5cc8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 20px/1.8 'Baloo Bhaijaan 2',Tahoma,sans-serif}
+main{max-width:680px;margin:auto;padding:16px 16px 100px}
+h1{font-size:1.7rem;color:var(--sun);margin:14px 0}
+.card{background:var(--card);border-radius:22px;padding:14px;margin:14px 0;overflow-x:auto}
+.m{direction:ltr;unicode-bidi:isolate;display:block;text-align:center;color:var(--sky)}
+b{color:var(--mint)}
+table{width:100%;border-collapse:collapse;text-align:center;direction:ltr}td{border:1px solid #3b3f6e;padding:4px}
+button,select{font:inherit;color:var(--ink);background:var(--card);border:2px solid #3b3f6e;border-radius:16px;padding:8px 16px;cursor:pointer}
+select,.opt{display:block;width:100%;margin:8px 0}.ok{background:var(--mint);color:#10231b}.no{background:var(--rose);color:#2b0b12}
+summary{cursor:pointer;color:var(--sun)}
+footer{position:fixed;bottom:0;left:0;right:0;display:flex;gap:10px;padding:12px;background:var(--bg);max-width:680px;margin:auto}
+footer button{flex:1}#next{flex:2;background:var(--sun);color:#2a1d00;font-weight:800}
+</style>
+</head>
+<body>
+<main><select id="jump"></select><div id="v"></div></main>
+<footer><button id="prev">رجوع</button><button id="next">فهمت، كمّل</button></footer>
+<script>
+const c=h=>`<div class="card">${h}</div>`;
+const m=(...a)=>a.map(x=>`<span class="m">${x}</span>`).join("");
+const t=r=>`<table>${r.map(x=>`<tr>${x.split("|").map(d=>`<td>${d}</td>`).join("")}</tr>`).join("")}</table>`;
+const q=(s,o,k)=>c(`<p>${s}</p>`+o.map((a,n)=>`<button class="opt" data-ok="${n==k?1:0}">${a}</button>`).join(""));
+const S=[
+["١. السمبلكس: الفكرة",()=>c("لما المتغيرات تبقى <b>٣ أو أكتر</b> مينفعش نرسم. السمبلكس بيتنقل من ركن لركن بالجدول.")+c("١) كل ≤ تبقى = بإضافة متغير مكمل S"+m("Y + 2Z + S1 = 6","3X + 2Y + Z + S2 = 18","Max Z = 3X + 5Y + 4Z"))],
+["١. السمبلكس: الخطوات",()=>c("٢) <b>الداخل</b>: أكبر قيمة موجبة في Cj−Zj (هنا Y)<br>٣) <b>الخارج</b>: أصغر ناتج قسمة: 6÷1=6 ، 18÷2=9 (يبقى S1)<br>٤) اقسم صف الخارج على المحور، وصفّر باقي العمود<br>٥) كرر لحد ما كل Cj−Zj ≤ 0")+c("الحل"+m("X=2 , Y=6 , Z=0 , Max Z=36"))],
+["٢. الثنائية",()=>c("اقلب المسألة:<br>• Max ≤ تبقى <b>Min ≥</b><br>• الطرف الأيمن يبقى <b>دالة الهدف</b><br>• الصفوف تبقى <b>أعمدة</b>")+c("الأصلية"+m("Max 2X1 + X2","X1+5X2 ≤ 10","X1+3X2 ≤ 6","2X1+2X2 ≤ 8")+"الثنائية"+m("<b>Min 10A1 + 6A2 + 8A3</b>","A1 + A2 + 2A3 ≥ 2","5A1 + 3A2 + 2A3 ≥ 1"))],
+["٣. النقل: الجدول",()=>c(t(["|D1|D2|D3|D4|عرض","S1|8|9|11|16|50","S2|12|7|5|8|80","S3|14|10|6|7|120","طلب|90|70|40|50|250"]))+c("<b>الركن الشمالي الغربي</b>: ابدأ فوق على الشمال، حط أقل (عرض، طلب). التكلفة 2050<br><br><b>أقل تكلفة</b>: ابدأ بأرخص خلية في الجدول كله. التكلفة 2090")],
+["٣. النقل: فوجل و MODI",()=>c("<b>فوجل</b>: لكل صف وعمود اطرح أرخص تكلفتين. خد <b>أكبر فرق</b> واملا أرخص خلية فيه. التكلفة 2030")+c("<b>MODI</b> (اختبار الحل):<br>• للخلايا المليانة: R + K = C ، وابدأ R1=0<br>• للفاضية: Δ = C − (R+K)<br>• فيه سالب؟ اعمل حلقة (+ − + −) وانقل أقل كمية في خانات السالب<br>• كله ≥ 0 يبقى <b>أمثل = 2020</b>")],
+["٤. القرارات: المخاطرة",()=>c("الشراء 6 والبيع 8. الربح = 2×المباع − 6×الزايد")+c(t(["|0.2|0.3|0.4|0.1|EV","10|20|20|20|20|20","11|14|22|22|22|<b>20.4</b>","12|8|16|24|24|18.4","13|2|10|18|26|13.2"]))+c("اضرب كل ربح في احتماله واجمع. اختار الأعلى: <b>١١ وحدة</b>")],
+["٤. القرارات: عدم التأكد",()=>c("نفس الجدول من غير احتمالات:<br>• <b>متفائل</b> Maximax: أعلى الأعلى (26 ← ١٣)<br>• <b>متشائم</b> Maximin: أعلى الأقل (20 ← ١٠)<br>• <b>لابلاس</b>: متوسط كل صف، واختار الأعلى<br>• <b>الندم</b>: اطرح كل رقم من أكبر رقم في عموده، خد أكبر ندم لكل صف، واختار <b>الأقل</b>")],
+["٤. نظرية الألعاب",()=>c(t(["|B1|B2","A1|4|10","A2|12|8"]))+c("١) أكبر أقل الصفوف = 8 ، أصغر أكبر الأعمدة = 10. مش متساويين يبقى <b>استراتيجية مختلطة</b>")+c("٢) ساوي العائدين:"+m("4p+12(1−p) = 10p+8(1−p)","p = 0.4 , q = 0.2","V = 8.8"))],
+["٥. شجرة التوصيل الصغرى",()=>c("رتّب الوصلات من الأصغر، وخد كل واحدة <b>متعملش دايرة</b>. تقف عند عدد العقد − ١")+c(m("2-3: 40 ✓","1-2: 50 ✓","3-4: 55 ✓","1-4: 60 ✗","5-7: 65 ✓","3-6: 75 ✓","6-7: 75 ✓","<b>Total = 360</b>"))],
+["٦. صفوف الانتظار",()=>c("λ = معدل الوصول ، μ = معدل الخدمة (لازم μ أكبر)"+m("Ws = 1/(μ−λ)","Wq = Ws − 1/μ","Ls = λ × Ws","Lq = λ × Wq"))+c("الميناء: λ=2 ، التكلفة = انتظار (1200×Ws) + أجور (6×العمال)"+t(["عمال|150|200|250|300","μ|3|4|5|6","الكلي|2100|<b>1800</b>|1900|2100"]))],
+["اختبر نفسك",()=>q("في الثنائية، الطرف الأيمن يبقى:",["القيود","دالة الهدف","المتغيرات"],1)+q("فوجل بيبدأ بـ:",["أكبر فرق","أقل تكلفة","أول خلية"],0)+q("المتشائم بيختار:",["أعلى الأعلى","أقل ندم","أعلى الأقل"],2)+q("λ=2 و μ=4 ، تبقى Ws =",["0.25","0.5","2"],1)+q("شبكة فيها 7 عقد، كام وصلة؟",["7","8","6"],2)]
+];
+let i=0;const $=id=>document.getElementById(id);
+$("jump").innerHTML=S.map((s,n)=>`<option value="${n}">${s[0]}</option>`).join("");
+function draw(){$("v").innerHTML=`<h1>${S[i][0]}</h1>`+S[i][1]();$("jump").value=i;scrollTo(0,0)}
+$("jump").onchange=e=>{i=+e.target.value;draw()};
+$("next").onclick=()=>{i=(i+1)%S.length;draw()};
+$("prev").onclick=()=>{i=Math.max(0,i-1);draw()};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ok]");if(b)b.classList.add(+b.dataset.ok?"ok":"no")});
+draw();
+</script>
+</body>
+</html>
