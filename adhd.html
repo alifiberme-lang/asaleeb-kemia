@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>ليلة الامتحان — الأساليب الكمية (وضع التركيز)</title>
+<style>
+:root{
+  --bg:#0b1220; --card:#111c33; --card2:#0d1628; --line:#24304a; --line2:#33415f;
+  --ink:#eef2ff; --mut:#9aa8c7; --brand:#8b95ff; --brand2:#a78bfa;
+  --ok:#34d399; --okbg:rgba(52,211,153,.13); --warn:#fbbf24; --warnbg:rgba(251,191,36,.12); --bad:#fb7185;
+  --chip:#1a2742; --tbl-bg:#0e1830; --tbl-head:#182544; --tbl-line:#26365a; --tbl-head-ink:#eef2ff;
+  --shadow:0 10px 30px rgba(0,0,0,.28); --radius:20px;
+  color-scheme:dark;
+}
+html[data-theme="light"]{
+  --bg:#f4f6fb; --card:#ffffff; --card2:#f8faff; --line:#e2e8f4; --line2:#cfd8ea;
+  --ink:#17203a; --mut:#5d6b8a; --brand:#4f46e5; --brand2:#7c3aed;
+  --ok:#047857; --okbg:#ecfdf5; --warn:#b45309; --warnbg:#fff7ed; --bad:#dc2626;
+  --chip:#eef2ff; --tbl-bg:#ffffff; --tbl-head:#f1f5f9; --tbl-line:#e7edf7; --tbl-head-ink:#1e293b;
+  --shadow:0 8px 24px rgba(20,30,70,.07);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:500 17px/1.85 "Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+b,strong{font-weight:800}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--brand); outline-offset:2px}
+[hidden]{display:none !important}
+
+/* ===== الهيدر والتبويبات ===== */
+.top{position:sticky; top:0; z-index:40; background:var(--bg); border-bottom:1px solid var(--line)}
+.top-in{max-width:880px; margin:0 auto; display:flex; align-items:center; gap:8px; padding:8px 14px 6px}
+.brand{flex:1; min-width:0; display:flex; align-items:baseline; gap:8px; font-weight:800; font-size:16px; white-space:nowrap; overflow:hidden}
+.brand small{font-weight:600; color:var(--mut); font-size:12px; overflow:hidden; text-overflow:ellipsis}
+.pill{display:inline-flex; align-items:center; gap:5px; border:1px solid var(--line2); background:var(--card); color:var(--ink); border-radius:999px; padding:5px 12px; font:inherit; font-size:13.5px; font-weight:800; cursor:pointer; min-height:38px; white-space:nowrap; flex:0 0 auto}
+.pill.running{border-color:var(--warn); color:var(--warn); animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.tabs{max-width:880px; margin:0 auto; display:flex; gap:6px; padding:0 10px 8px; overflow-x:auto; scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; border:1px solid transparent; background:transparent; color:var(--mut); font:inherit; font-size:14px; font-weight:800; padding:6px 12px; border-radius:12px; cursor:pointer; min-height:40px; white-space:nowrap}
+.tab.active{background:linear-gradient(135deg,var(--brand),var(--brand2)); color:#fff}
+@media(max-width:540px){
+  .brand small{display:none}
+  .tabs{gap:3px; padding:0 6px 8px}
+  .tab{font-size:12px; padding:6px 6px; gap:2px}
+}
+
+main{max-width:880px; margin:0 auto; padding:14px 14px 110px}
+body.mission-on main{padding-bottom:160px}
+.view{display:none}
+.view.active{display:block; animation:fade .18s ease}
+@keyframes fade{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
+
+/* ===== عناصر عامة ===== */
+.view-head{margin:6px 0 14px}
+.eyebrow{display:inline-block; font-size:12.5px; font-weight:800; color:var(--brand); background:var(--chip); border-radius:999px; padding:3px 12px; margin-bottom:6px}
+h1{font-size:clamp(21px,4.6vw,28px); line-height:1.4; margin:4px 0 6px; font-weight:800}
+h2{font-size:clamp(19px,4vw,24px); line-height:1.45; margin:6px 0; font-weight:800}
+.mut{color:var(--mut)}
+.small{font-size:13.5px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px; margin:12px 0; box-shadow:var(--shadow)}
+.btn{font:inherit; font-weight:800; font-size:15px; border:1px solid var(--line2); background:var(--card); color:var(--ink); border-radius:14px; padding:9px 16px; min-height:46px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:8px; text-align:center; line-height:1.4}
+.btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand2)); border-color:transparent; color:#fff; box-shadow:0 8px 22px rgba(99,102,241,.3)}
+.btn.soft{background:var(--chip)}
+.btn.ghost{background:transparent}
+.btn.good{background:linear-gradient(135deg,#059669,#10b981); border-color:transparent; color:#fff}
+.btn.big{font-size:18px; padding:13px 20px; min-height:56px; width:100%; border-radius:18px}
+.btn.wide{width:100%}
+.btn.sm{min-height:38px; padding:6px 12px; font-size:13.5px}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.45; cursor:not-allowed}
+.bar{height:9px; background:var(--chip); border-radius:99px; overflow:hidden; margin:8px 0}
+.bar i{display:block; height:100%; width:0; border-radius:99px; background:linear-gradient(90deg,var(--brand),var(--ok)); transition:width .35s ease}
+.counter{font-size:13px; font-weight:700; color:var(--mut); white-space:nowrap}
+
+/* ===== الرئيسية / دلوقتي ===== */
+.note{background:linear-gradient(135deg,rgba(139,149,255,.18),rgba(167,139,250,.08)); border:1px solid var(--line2); border-radius:var(--radius); padding:15px 18px; margin:4px 0 12px}
+html[data-theme="light"] .note{background:linear-gradient(135deg,#eef2ff,#f5f3ff)}
+.note-tag{font-weight:800; font-size:13px; color:var(--brand); margin-bottom:2px}
+.note p{margin:5px 0; font-size:15.5px; line-height:1.85}
+.note .note-sign{color:var(--mut); font-size:13.5px; margin-bottom:0}
+.done-banner{background:var(--okbg); border:1px solid var(--ok); border-radius:16px; padding:11px 15px; margin:10px 0; font-weight:700; font-size:15px; line-height:1.75}
+.next-card{border-color:var(--line2)}
+.next-card h2{margin:4px 0 4px}
+.next-card .btn.big{margin-top:12px}
+.prog-row{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; align-items:baseline; font-size:15px}
+.mlist-wrap{display:flex; flex-direction:column; gap:8px; margin-top:10px}
+.mlist{display:flex; align-items:center; gap:12px; text-align:right; width:100%; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:9px 13px; color:var(--ink); font:inherit; cursor:pointer; min-height:54px}
+.mlist:hover{border-color:var(--line2)}
+.mlist.done{opacity:.6}
+.ml-num{flex:0 0 30px; height:30px; border-radius:10px; background:var(--chip); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px}
+.ml-txt{display:flex; flex-direction:column; line-height:1.5; font-weight:700; font-size:15px; min-width:0}
+.ml-txt small{font-weight:500; color:var(--mut); font-size:12.5px}
+
+/* ===== فلاش كارد القوانين ===== */
+.chips{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 12px}
+.chip{font:inherit; font-size:13.5px; font-weight:700; border:1px solid var(--line); background:var(--card); color:var(--mut); border-radius:999px; padding:5px 14px; cursor:pointer; min-height:38px}
+.chip.active{background:var(--chip); color:var(--ink); border-color:var(--line2)}
+.flash{background:var(--card); border:1.5px solid var(--line2); border-radius:24px; padding:18px; min-height:220px; box-shadow:var(--shadow); cursor:pointer; scroll-margin-top:130px}
+.flash.flipped{border-color:var(--brand)}
+.flash-tag{font-size:12.5px; font-weight:800; color:var(--brand); margin-bottom:8px}
+.flash-q{font-size:clamp(18px,4vw,22px); font-weight:800; line-height:1.6}
+.flash-ans-wrap{margin-top:14px; border-top:1px dashed var(--line2); padding-top:12px; font-size:15px; line-height:1.9; cursor:default}
+.flash-hint{margin-top:14px; text-align:center; font-size:13px; color:var(--mut); font-weight:700}
+.fx-actions{display:flex; gap:10px; margin:12px 0 0}
+.fx-actions .btn{flex:1; min-width:0; padding:10px 8px}
+.fx-nav{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:10px}
+.fx-nav .btn{flex:1}
+.fx-empty{text-align:center; padding:30px 10px; color:var(--mut); font-weight:700}
+
+/* ===== الامتحانات سؤال بسؤال ===== */
+.exam-top{display:flex; align-items:center; gap:10px; margin:4px 0 10px}
+.exam-top .bar{flex:1; margin:0}
+.step-card{background:var(--card); border:1px solid var(--line); border-radius:22px; padding:18px; box-shadow:var(--shadow); scroll-margin-top:130px}
+.step-head{display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; margin-bottom:10px}
+.step-tag{display:inline-flex; align-items:center; gap:6px; font-weight:800; font-size:13.5px; color:#fff; background:linear-gradient(135deg,var(--brand),var(--brand2)); padding:4px 12px; border-radius:10px}
+.step-sub{font-weight:700; font-size:13.5px; color:var(--mut)}
+.step-body{min-width:0}
+.step-card:not(.revealed) details.ans{display:none}
+.step-card.revealed details.ans{display:block; animation:fade .2s ease}
+.step-card.revealed details.ans summary{display:none}
+.step-nav{display:flex; gap:8px; margin:12px 0 0; flex-wrap:wrap}
+.step-nav .btn{flex:1; min-width:0; padding:10px 8px; font-size:15px}
+
+/* ===== التدريب السريع ===== */
+.quiz-top{display:flex; justify-content:space-between; align-items:center; margin:4px 0 2px; gap:10px}
+.quiz-q{font-size:clamp(18px,4vw,21px); font-weight:800; line-height:1.65; margin:12px 0 12px}
+.opts{display:flex; flex-direction:column; gap:10px}
+.opt{font:inherit; font-size:16px; font-weight:700; text-align:right; background:var(--card); border:1.5px solid var(--line2); color:var(--ink); border-radius:16px; padding:11px 16px; cursor:pointer; min-height:52px; line-height:1.6}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt:disabled{cursor:default; opacity:.72}
+.opt.right{background:var(--okbg); border-color:var(--ok); opacity:1}
+.opt.wrong{background:rgba(251,113,133,.14); border-color:var(--bad); opacity:1}
+.explain{margin:14px 0; padding:11px 14px; border-radius:14px; background:var(--card2); border:1px solid var(--line); border-right:4px solid var(--brand); font-size:15px; line-height:1.9}
+.explain.good{border-right-color:var(--ok)}
+.explain.bad{border-right-color:var(--bad)}
+.quiz-result{text-align:center; padding:16px}
+.quiz-result p{margin:6px 0}
+.big-score{font-size:46px; font-weight:800; line-height:1.2; margin:6px 0; color:var(--brand)}
+
+/* ===== شريط المهمة + المؤقت ===== */
+.mission-bar{position:fixed; left:12px; right:12px; bottom:12px; z-index:50; max-width:720px; margin:0 auto; display:flex; align-items:center; gap:8px; background:var(--card); border:1px solid var(--brand); border-radius:18px; padding:7px 10px; box-shadow:0 12px 34px rgba(0,0,0,.35)}
+.mb-title{flex:1; min-width:0; font-size:13.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.mission-bar .btn{flex:0 0 auto}
+.timer-banner{position:fixed; left:12px; right:12px; top:12px; z-index:70; max-width:600px; margin:0 auto; display:flex; align-items:center; gap:8px; flex-wrap:wrap; background:var(--card); border:1px solid var(--ok); border-radius:18px; padding:10px 14px; box-shadow:0 14px 40px rgba(0,0,0,.4); font-size:14.5px; font-weight:700}
+.timer-banner .tb-txt{flex:1; min-width:180px}
+
+/* ===== ستايل محتوى الامتحانات والبطاقات (نفس أسماء الكلاسات) ===== */
+.q-block{min-width:0}
+.q-text{margin:0; font-weight:700; font-size:16.5px; line-height:1.95}
+details.ans{margin-top:12px; border-radius:14px; background:var(--card2); border:1px solid var(--line); padding:0 14px}
+details.ans summary{cursor:pointer; font-weight:800; font-size:14px; color:var(--brand); padding:10px 0; list-style:none; display:flex; align-items:center; gap:7px}
+details.ans summary::-webkit-details-marker{display:none}
+.ans-body{font-size:15.5px; line-height:1.95; border-top:1px dashed var(--line2); padding:10px 0 14px}
+.ans-body p{margin:8px 0}
+.ans-body ul,.ans-body ol{padding-right:22px; margin:8px 0}
+.ans-body li{margin:4px 0}
+.ok-text{color:var(--ok)}
+.err-text{color:var(--bad)}
+.muted{color:var(--mut); font-size:13.5px}
+.formula{background:#0a1222; color:#e2e8f0; padding:12px 14px; border-radius:12px; margin:10px 0; font-size:14px; line-height:2; font-family:"Cascadia Mono",Consolas,"Courier New",monospace; overflow-x:auto; direction:ltr; text-align:left; unicode-bidi:plaintext; border:1px solid #1e2a45}
+.formula b{color:#fde68a}
+.formula-inline{direction:ltr; display:inline-block; unicode-bidi:plaintext; font-weight:700; font-family:Consolas,"Courier New",monospace; background:var(--chip); padding:1px 8px; border-radius:7px; font-size:.92em}
+.callout{padding:12px 14px; border-radius:14px; margin:12px 0; border-right:4px solid var(--line2); line-height:1.9; font-size:15px; background:var(--card2)}
+.callout.ok{border-right-color:var(--ok); background:var(--okbg)}
+.callout.tip{border-right-color:var(--warn); background:var(--warnbg)}
+.callout ul{margin:6px 0; padding-right:20px}
+.tight li{margin:3px 0}
+.tbl-wrap{overflow-x:auto; margin:10px 0; border:1px solid var(--line); border-radius:12px; background:var(--tbl-bg); -webkit-overflow-scrolling:touch}
+.tbl{border-collapse:collapse; width:100%; min-width:420px; font-size:14px; line-height:1.7}
+.tbl th{background:var(--tbl-head); color:var(--tbl-head-ink); font-weight:800; padding:8px 10px; text-align:center; border-bottom:1px solid var(--line2); white-space:nowrap}
+.tbl td{padding:7px 10px; border-bottom:1px solid var(--tbl-line); text-align:center; vertical-align:middle; unicode-bidi:plaintext}
+.tbl th{unicode-bidi:plaintext}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td:first-child{font-weight:700}
+.tbl tr.best td{background:var(--okbg)}
+.tbl tr.best td:first-child{color:var(--ok)}
+.tbl.simplex{min-width:560px; font-size:13px}
+.tbl.simplex td,.tbl.simplex th{padding:6px 7px}
+.tbl tr.zj td{background:rgba(139,149,255,.1); font-weight:800}
+.tbl tr.cjz td{background:var(--warnbg); font-weight:800}
+.tbl.alloc td b{color:var(--ok); font-size:15px}
+.svg-wrap{background:#fff; color:#0f172a; border:1px solid var(--line); border-radius:14px; padding:10px; margin:12px 0; overflow-x:auto}
+.svg-wrap svg{width:100%; max-width:640px; height:auto; display:block; margin:0 auto}
+.svg-legend{display:flex; flex-wrap:wrap; gap:4px 14px; justify-content:center; font-size:12.5px; color:#475569; margin-top:6px; font-weight:600}
+.svg-legend i{display:inline-block; width:16px; height:5px; border-radius:3px; margin-left:6px; vertical-align:middle}
+.grid{display:grid; gap:12px; margin:12px 0}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid>*{min-width:0}
+.mini-title{font-weight:800; font-size:14.5px; margin-bottom:4px}
+@media(max-width:640px){.grid.two{grid-template-columns:1fr}}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important; transition:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">⚡ ليلة الامتحان <small>الأساليب الكمية — وضع التركيز</small></div>
+    <button class="pill" id="timerBtn" type="button" aria-label="ابدأ مؤقت التركيز دقيقتين">⏱ <span id="timerTxt">2:00</span></button>
+    <button class="pill" id="themeBtn" type="button" aria-label="تبديل الوضع">☀️</button>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="أقسام الصفحة">
+    <button class="tab active" type="button" role="tab" data-tab="now">🏠 دلوقتي</button>
+    <button class="tab" type="button" role="tab" data-tab="fx">📐 قوانين</button>
+    <button class="tab" type="button" role="tab" data-tab="last">🏆 آخر سنة</button>
+    <button class="tab" type="button" role="tab" data-tab="mock">🎯 متوقع</button>
+    <button class="tab" type="button" role="tab" data-tab="quiz">⚡ تدريب</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ===== دلوقتي ===== -->
+  <section class="view active" id="v-now" data-view="now">
+    <div class="note">
+      <div class="note-tag">📌 مني ليك</div>
+      <p>يا علي، إنت خلصت المنهج خلاص — الباقي <b>تثبيت</b>. الصفحة دي معمولة على مقاس دماغك: <b>حاجة واحدة في المرة</b>. لو شتّتت، ارجع هنا واضغط الزرار الكبير. مش لازم تخلص كل حاجة النهارده.</p>
+      <p class="note-sign">— أنا معاك، خطوة بخطوة 🤍</p>
+    </div>
+    <div class="done-banner" id="doneBanner" hidden></div>
+    <div class="card next-card" id="nextCard"></div>
+    <div class="card prog-card">
+      <div class="prog-row"><b id="homeDone">خلصت 0 من 0 مهمة</b><span class="mut" id="homeLeft"></span></div>
+      <div class="bar"><i id="homeBar"></i></div>
+      <div class="mut small" id="homeStats"></div>
+    </div>
+    <button class="btn ghost wide" id="showAllBtn" type="button">📋 شوف كل المهام</button>
+    <div class="mlist-wrap" id="allList" hidden></div>
+  </section>
+
+  <!-- ===== القوانين (فلاش كارد) ===== -->
+  <section class="view" id="v-fx" data-view="fx">
+    <div class="view-head">
+      <span class="eyebrow">📐 بطاقات القوانين والجداول</span>
+      <h1>القوانين في بطاقات</h1>
+      <p class="mut">اقرأ السؤال، جاوبه في دماغك، اضغط على البطاقة تشوف الإجابة. علّم «عرفت» أو «محتاج أراجعها».</p>
+    </div>
+    <div class="chips" id="fxChips">
+      <button class="chip active" type="button" data-f="all">الكل</button>
+      <button class="chip" type="button" data-f="todo">مش متأكد</button>
+      <button class="chip" type="button" data-f="done">عرفت</button>
+    </div>
+    <div class="flash" id="fxCard" role="button" tabindex="0" aria-label="اضغط لكشف الإجابة">
+      <div class="flash-tag" id="fxTag"></div>
+      <div class="flash-q" id="fxQ"></div>
+      <div class="flash-ans-wrap" id="fxA" hidden></div>
+      <div class="flash-hint" id="fxHint">👆 اضغط لكشف الإجابة</div>
+    </div>
+    <div class="fx-actions" id="fxActions" hidden>
+      <button class="btn good" id="fxKnow" type="button">✅ عرفت</button>
+      <button class="btn ghost" id="fxRev" type="button">🔁 محتاج أراجعها</button>
+    </div>
+    <div class="fx-nav">
+      <button class="btn soft" id="fxPrev" type="button">→ السابق</button>
+      <span class="counter" id="fxCount">0 / 0</span>
+      <button class="btn soft" id="fxNext" type="button">التالي ←</button>
+    </div>
+  </section>
+
+  <!-- ===== امتحان آخر سنة ===== -->
+  <section class="view" id="v-last" data-view="last">
+    <div class="view-head">
+      <span class="eyebrow">🏆 امتحان آخر سنة</span>
+      <h1>امتحان آخر سنة — سؤال بسؤال</h1>
+      <p class="mut">سؤال واحد في المرة. اقرأ، فكّر، وبعدين «شوف الحل».</p>
+    </div>
+    <div class="exam-top"><div class="bar"><i id="lastBar"></i></div><span class="counter" id="lastCount"></span></div>
+    <div class="step-card" id="lastStep"></div>
+    <div class="step-nav">
+      <button class="btn soft" id="lastPrev" type="button">→ السابق</button>
+      <button class="btn primary" id="lastReveal" type="button">👀 شوف الحل</button>
+      <button class="btn soft" id="lastNext" type="button">اللي بعده ←</button>
+    </div>
+  </section>
+
+  <!-- ===== الامتحان المتوقع (من عندي) ===== -->
+  <section class="view" id="v-mock" data-view="mock">
+    <div class="view-head">
+      <span class="eyebrow">🎯 امتحان متوقع — من عندي</span>
+      <h1>امتحاني المتوقع — سؤال بسؤال</h1>
+      <p class="mut">نفس شكل امتحان آخر سنة بأرقام جديدة. سؤال واحد في المرة، والحل خطوة بخطوة.</p>
+    </div>
+    <div class="exam-top"><div class="bar"><i id="mockBar"></i></div><span class="counter" id="mockCount"></span></div>
+    <div class="step-card" id="mockStep"></div>
+    <div class="step-nav">
+      <button class="btn soft" id="mockPrev" type="button">→ السابق</button>
+      <button class="btn primary" id="mockReveal" type="button">👀 شوف الحل</button>
+      <button class="btn soft" id="mockNext" type="button">اللي بعده ←</button>
+    </div>
+  </section>
+
+  <!-- ===== تدريب سريع ===== -->
+  <section class="view" id="v-quiz" data-view="quiz">
+    <div class="view-head">
+      <span class="eyebrow">⚡ تدريب سريع</span>
+      <h1>8 أسئلة عشوائية — تصحيح فوري</h1>
+      <p class="mut">أسئلة من عندي على كل المنهج. غلطت؟ عادي — الشرح بيظهر على طول.</p>
+    </div>
+    <div id="quizBox"></div>
+  </section>
+</main>
+
+<!-- شريط المهمة الحالية -->
+<div class="mission-bar" id="missionBar" hidden>
+  <span class="mb-title">🎯 <span id="mbTitle"></span></span>
+  <button class="btn good sm" id="mbDone" type="button">✅ خلصت</button>
+  <button class="btn soft sm" id="mbExit" type="button" aria-label="خروج من المهمة">✕</button>
+</div>
+
+<!-- بانر المؤقت -->
+<div class="timer-banner" id="timerBanner" hidden>
+  <span class="tb-txt">🎉 خلصت دقيقتين! قوم اتمشّى، اشرب ماية، وارجع.</span>
+  <button class="btn primary sm" id="tbAgain" type="button">↻ ٢ دقيقة كمان</button>
+  <button class="btn soft sm" id="tbClose" type="button">تمام</button>
+</div>
+
+<!-- محتوى الامتحانات (يُقرأ بالجافاسكربت ويعرض سؤال واحد في المرة) -->
+<template id="tpl-last">
+<article class="exam-q">
+      <h2><span class="qnum">س1</span> السؤال الأول</h2>
+
+      <h3>(a) صح أم خطأ مع ذكر السبب</h3>
+
+      <div class="q-block">
+        <p class="q-text">1) يمكن استخدام طريقة الحل البياني (Graphical Method) لحل مسألة برمجة خطية تحتوي على ثلاثة متغيرات.</p>
+        <details class="ans"><summary>اعرض الإجابة</summary>
+          <div class="ans-body"><b class="ok-text">صح (حسب ملاحظة المحاضرة).</b> المنهج يذكر أن الحل البياني يُستخدم عندما يكون عدد المتغيرات 3 على الأكثر (يُرسم المحور الثالث بزاوية 45°). علميًا: الطريقة البيانية التقليدية للمتغيرين فقط، وعمليًا يُستخدم Simplex لثلاثة متغيرات أو أكثر — اكتب «صح» مع الإشارة إلى ملاحظة المحاضرة.</div>
+        </details>
+      </div>
+
+      <div class="q-block">
+        <p class="q-text">2) منطقة الحل للمتباينة <span class="formula-inline">−0.3Y ≤ 0.21X</span> تقع أعلى/يمين المستقيم.</p>
+        <details class="ans"><summary>اعرض الإجابة</summary>
+          <div class="ans-body"><b class="ok-text">صح.</b> ننقل الحدود: <span class="formula-inline">0.21X + 0.3Y ≥ 0</span> ⟺ <span class="formula-inline">Y ≥ −0.7X</span>. منطقة «<b>≥</b>» تكون أعلى المستقيم (ومن اليمين)، فالمتباينة تكافئ <span class="formula-inline">Y ≥ −0.7X</span>. (في مثال المحاضرة: الخط الخارج من (0,0) بمعادلة <span class="formula-inline">0.21X − 0.3Y = 0</span> ومنطقة الحل فوقه ناحية (0,1)).</div>
+        </details>
+      </div>
+
+      <div class="q-block">
+        <p class="q-text">3) صف Cj − Zj في الجدول النهائي للمشكلة البديلة (الثنائية Dual) يمثل حل المشكلة الأصلية (Primal).</p>
+        <details class="ans"><summary>اعرض الإجابة</summary>
+          <div class="ans-body"><b class="ok-text">صح.</b> صف Cj−Zj تحت أعمدة متغيرات Slack في الجدول النهائي للثنائية يحمل القيم اللي هي حل المشكلة الأصلية / أسعار الظل (مع الانتباه للإشارة: القيمة المطلقة هي السعر). مثلًا في مثال 80X+70Y: Cj−Zj تحت S₁, S₂, S₃ = −10/3، −60، 0 → أسعار الظل 10/3، 60، 0.</div>
+        </details>
+      </div>
+
+      <div class="q-block">
+        <p class="q-text">4) إذا كان Min.Max ≠ Max.Min فإن اللعبة تكون في حالة توازن (Saddle Point).</p>
+        <details class="ans"><summary>اعرض الإجابة</summary>
+          <div class="ans-body"><b class="err-text">خطأ.</b> التوازن (نقطة السرج) يتحقق فقط عندما <b>Max.Min = Min.Max</b>. لو القيمتان مختلفتان → لا توجد نقطة سرج → نلجأ إلى الاستراتيجية المختلطة (احتمالات p و T) لحساب قيمة اللعبة.</div>
+        </details>
+      </div>
+
+      <div class="q-block">
+        <p class="q-text">5) نموذج القرار تحت التأكد (Certainty) يعني أن متخذ القرار يعرف الحالة المستقبلية (الظروف) معرفة يقينية.</p>
+        <details class="ans"><summary>اعرض الإجابة</summary>
+          <div class="ans-body"><b class="ok-text">صح.</b> القرار تحت التأكد: النتائج مترتبة على حالات معروفة بيقين (بدون احتمالات ولا مخاطرة).</div>
+        </details>
+      </div>
+
+      <h3>(b) البرمجة الخطية والحل البياني</h3>
+      <div class="q-block">
+        <p class="q-text">Max Z = 12X₁ + 8X₂ &nbsp; subject to:<br>4X₁ + 2X₂ ≤ 120، &nbsp; X₁ + 2X₂ ≥ 90، &nbsp; X₁ ≤ 20، &nbsp; X₁, X₂ ≥ 0<br>المطلوب: حل المسألة بالطريقة البيانية، ثم حدد المشكلة الثنائية.</p>
+        <details class="ans" open><summary>اعرض الحل خطوة بخطوة</summary>
+          <div class="ans-body">
+            <p><b>1) حوّل القيود إلى معادلات وهات نقاط الرسم:</b></p>
+            <div class="tbl-wrap"><table class="tbl num">
+              <tr><th>المعادلة</th><th>إذا X₁ = 0</th><th>إذا X₂ = 0</th><th>نوع المنطقة</th></tr>
+              <tr><td>4X₁ + 2X₂ = 120</td><td>X₂ = 60 → (0, 60)</td><td>X₁ = 30 → (30, 0)</td><td>≤ أسفل/يسار الخط</td></tr>
+              <tr><td>X₁ + 2X₂ = 90</td><td>X₂ = 45 → (0, 45)</td><td>X₁ = 90 → (90, 0)</td><td>≥ أعلى/يمين الخط</td></tr>
+              <tr><td>X₁ = 20</td><td>خط رأسي عند X₁ = 20</td><td>—</td><td>≤ يسار/على الخط</td></tr>
+            </table></div>
+
+            <div class="svg-wrap">
+              <svg viewBox="0 0 500 350" role="img" aria-label="حل سؤال البرمجة الخطية في امتحان آخر سنة">
+                <defs><linearGradient id="gq1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f9d8a" stop-opacity=".45"/><stop offset="1" stop-color="#5b4bdb" stop-opacity=".35"/></linearGradient></defs>
+                <line x1="60" y1="310" x2="480" y2="310" stroke="#9aa3b2" stroke-width="1.5"/>
+                <line x1="60" y1="310" x2="60" y2="15" stroke="#9aa3b2" stroke-width="1.5"/>
+                <text x="470" y="330" font-size="12" fill="#6b7280">X₁</text><text x="45" y="20" font-size="12" fill="#6b7280">X₂</text>
+                <g font-size="10" fill="#6b7280" text-anchor="middle">
+                  <text x="140" y="328">5</text><text x="220" y="328">10</text><text x="300" y="328">15</text><text x="380" y="328">20</text><text x="460" y="328">25</text>
+                  <text x="48" y="274">10</text><text x="48" y="234">20</text><text x="48" y="194">30</text><text x="48" y="154">40</text><text x="48" y="114">50</text><text x="48" y="74">60</text><text x="48" y="34">70</text>
+                </g>
+                <!-- feasible triangle A(0,45) B(0,60) C(10,40) -->
+                <polygon points="60,130 60,70 220,150" fill="url(#gq1)" stroke="#0b7a6b" stroke-width="2.5"/>
+                <!-- 4X1+2X2=120 -->
+                <line x1="60" y1="70" x2="460" y2="270" stroke="#2563eb" stroke-width="2.5"/>
+                <!-- X1+2X2=90 -->
+                <line x1="60" y1="130" x2="420" y2="310" stroke="#e11d48" stroke-width="2.5"/>
+                <!-- X1=20 -->
+                <line x1="380" y1="310" x2="380" y2="40" stroke="#f59e0b" stroke-width="2" stroke-dasharray="7 5"/>
+                <!-- vertices -->
+                <g font-size="12" font-weight="700">
+                  <circle cx="60" cy="130" r="5" fill="#111827"/><text x="72" y="124">A(0, 45)</text>
+                  <circle cx="60" cy="70" r="6" fill="#111827"/><text x="72" y="64">B(0, 60)</text>
+                  <circle cx="220" cy="150" r="5" fill="#111827"/><text x="230" y="146">C(10, 40)</text>
+                </g>
+                <g font-size="11" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">
+                  <text x="250" y="162" fill="#1d4ed8">4X₁+2X₂=120</text>
+                  <text x="258" y="246" fill="#be123c">X₁+2X₂=90</text>
+                  <text x="388" y="60" fill="#b45309">X₁=20</text>
+                </g>
+              </svg>
+              <div class="svg-legend"><span><i style="background:#0b7a6b"></i> منطقة الحل (مثلث)</span><span><i style="background:#2563eb"></i> القيد الأول</span><span><i style="background:#e11d48"></i> القيد الثاني</span><span><i style="background:#f59e0b"></i> القيد الثالث</span></div>
+            </div>
+
+            <p><b>2) رؤوس المنطقة المشتركة (منطقة الحل المثلثة):</b></p>
+            <ul>
+              <li><b>A = (0, 45):</b> تقاطع X₁=0 مع X₁+2X₂=90 → 2X₂=90 → X₂=45.</li>
+              <li><b>B = (0, 60):</b> تقاطع X₁=0 مع 4X₁+2X₂=120 → 2X₂=120 → X₂=60.</li>
+              <li><b>C = (10, 40):</b> تقاطع 4X₁+2X₂=120 مع X₁+2X₂=90. بطرح المعادلتين: 3X₁ = 30 → X₁=10، ثم 10+2X₂=90 → X₂=40.</li>
+              <li>القيد X₁ ≤ 20 لا يقطع المنطقة (كل نقاط المثلث X₁ ≤ 10) → قيد غير مؤثر في الحل، ونتأكد: (20, 20) لا يحقق X₁+2X₂≥90.</li>
+            </ul>
+            <p><b>3) التعويض في دالة الهدف Z = 12X₁ + 8X₂:</b></p>
+            <div class="tbl-wrap"><table class="tbl num">
+              <tr><th>الرأس</th><th>X₁</th><th>X₂</th><th>Z = 12X₁ + 8X₂</th></tr>
+              <tr><td>A</td><td>0</td><td>45</td><td>8×45 = 360</td></tr>
+              <tr class="best"><td>B</td><td>0</td><td>60</td><td>8×60 = <b>480</b> ✅</td></tr>
+              <tr><td>C</td><td>10</td><td>40</td><td>120 + 320 = 440</td></tr>
+            </table></div>
+            <div class="callout ok"><b>الحل الأمثل:</b> عند الرأس <b>B (X₁ = 0، X₂ = 60)</b> وقيمة عظمى <b>Z = 480</b>. (تحقق من القيود: 4(0)+2(60)=120 ✓، 0+120=120≥90 ✓، 0≤20 ✓).</div>
+
+            <p><b>4) المشكلة الثنائية (Dual):</b></p>
+            <p>المسألة الأصلية Max بثلاثة قيود (≤، ≥، ≤) ومتغيرين (X₁, X₂ ≥ 0). المتغيرات الثنائية: Y₁ للقيد الأول، Y₂ للقيد الثاني، Y₃ للقيد الثالث.</p>
+            <div class="grid two">
+              <div>
+                <div class="mini-title">الصيغة الدقيقة (مع مراعاة إشارة القيد ≥)</div>
+                <div class="formula">Min W = 120Y₁ + 90Y₂ + 20Y₃<br>s.t. 4Y₁ + Y₂ + Y₃ ≥ 12<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2Y₁ + 2Y₂ ≥ 8<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Y₁ ≥ 0 ، Y₂ ≤ 0 ، Y₃ ≥ 0</div>
+                <p class="muted">لأن القيد الثاني في Primal من نوع ≥ (في مسألة Max) → متغيره في Dual يكون ≤ 0.</p>
+              </div>
+              <div>
+                <div class="mini-title">صيغة بديلة (بوضع Y₂′ = −Y₂ ≥ 0)</div>
+                <div class="formula">Min W = 120Y₁ − 90Y₂′ + 20Y₃<br>s.t. 4Y₁ − Y₂′ + Y₃ ≥ 12<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2Y₁ − 2Y₂′ ≥ 8<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Y₁ ، Y₂′ ، Y₃ ≥ 0</div>
+                <p class="muted">RHS القيود (120، 90، 20) → معاملات هدف Dual. معاملات X₁ (4، 1، 0) → RHS القيد الأول 12. معاملات X₂ (2، 2، 0) → RHS القيد الثاني 8.</p>
+              </div>
+            </div>
+            <p class="muted">ملاحظة: ممكن بعض الحلول في الكورس تكتب Y₁, Y₂, Y₃ ≥ 0 مباشرة مع القيود ≥ (تجاهل إشارة القيد ≥). الصيغة الدقيقة رياضيًا موجودة فوق — اكتبها لو تقدر، فهي الأصح.</p>
+          </div>
+        </details>
+      </div>
+    </article>
+<article class="exam-q">
+      <h2><span class="qnum">س2</span> السؤال الثاني</h2>
+
+      <h3>(a) صفوف الانتظار — مسألة الميناء</h3>
+      <div class="q-block">
+        <p class="q-text">يوجد في إحدى الموانئ 150 عاملاً وطاقة هؤلاء العمال تحميل 3 بواخر في الساعة، والبوارج تصل بمعدل باخرتين في الساعة. وقد قُدّم إلى مدير الميناء اقتراح بزيادة عدد العمال إلى (200 أو 250 أو 300 عامل)، فإذا علمت أن أجر العامل في الساعة 1/2 جنيه، وأن عدد ساعات العمل اليومية 12 ساعة، وتكلفة ساعة الانتظار 50 جنيهًا. حدد أفضل حجم للعمالة في الميناء.</p>
+        <details class="ans" open><summary>اعرض الحل</summary>
+          <div class="ans-body">
+            <p><b>المعطيات:</b> λ = 2 سفينة/ساعة. μ = 3 سفن/ساعة عند 150 عامل. معدل الخدمة يتناسب مع العمال (كل 50 عامل = 1 سفينة/ساعة): 200 → 4، 250 → 5، 300 → 6. أجر العامل = 0.5 جنيه/ساعة، 12 ساعة/يوم، تكلفة انتظار السفينة = 50 جنيه/ساعة.</p>
+            <div class="tbl-wrap"><table class="tbl num">
+              <tr><th>البديل</th><th>عدد العمال</th><th>μ</th><th>Wq = 1/(μ−λ) − 1/μ</th><th>Ws = 1/(μ−λ)</th><th>تكلفة الانتظار اليومية<br>= 50×2×12×Ws</th><th>الأجور اليومية<br>= 0.5×12×العمال</th><th>التكلفة الكلية</th></tr>
+              <tr><td>الأول</td><td>150</td><td>3</td><td>1 − 1/3 = 2/3</td><td>1</td><td>1200</td><td>900</td><td>2100</td></tr>
+              <tr class="best"><td>الثاني</td><td>200</td><td>4</td><td>1/2 − 1/4 = 1/4</td><td>1/2</td><td>600</td><td>1200</td><td><b>1800</b> ✅</td></tr>
+              <tr><td>الثالث</td><td>250</td><td>5</td><td>1/3 − 1/5 = 2/15</td><td>1/3</td><td>400</td><td>1500</td><td>1900</td></tr>
+              <tr><td>الرابع</td><td>300</td><td>6</td><td>1/4 − 1/6 = 1/12</td><td>1/4</td><td>300</td><td>1800</td><td>2100</td></tr>
+            </table></div>
+            <p><b>تفصيل حسابي لأهم بديل (200 عامل):</b></p>
+            <div class="formula">تكلفة الانتظار = 50 × 2 × 12 × (1/2) = 600 جنيه<br>الأجور = 0.5 × 12 × 200 = 1200 جنيه<br>الإجمالي = 600 + 1200 = 1800 جنيه</div>
+            <div class="callout ok"><b>الإجابة:</b> أفضل حجم للعمالة هو <b>200 عامل</b>، لأن أقل تكلفة كلية يومية = <b>1800 جنيه</b> (مقارنة بـ 2100 و1900 و2100 لباقي البدائل).</div>
+          </div>
+        </details>
+      </div>
+
+      <h3>(b) شجرة التوصيل الصغرى (Minimum Spanning Tree)</h3>
+      <div class="q-block">
+        <p class="q-text">أوجد شجرة التوصيل الصغرى للشبكة الموضحة (7 مراكز، والحواف وأطوالها كما في مثال المحاضرة). وكم عدد الحواف اللازمة؟ ولو كانت تكلفة الكيلومتر 2250 جنيهًا، ما التكلفة الكلية؟</p>
+        <details class="ans" open><summary>اعرض الحل</summary>
+          <div class="ans-body">
+            <p><b>الحواف وأطوالها (كم):</b> 1–2: 50 | 1–3: 80 | 1–4: 60 | 2–3: 40 | 2–5: 120 | 3–4: 55 | 3–5: 85 | 3–6: 75 | 3–7: 200 | 4–6: 90 | 5–6: 80 | 5–7: 65 | 6–7: 75.</p>
+            <p><b>عدد العُقد n = 7 → عدد الحواف المطلوب = n − 1 = 6 حواف.</b></p>
+            <p><b>الترتيب والاختيار (أصغر حافة لا تكوّن دورة):</b></p>
+            <div class="tbl-wrap"><table class="tbl num">
+              <tr><th>الحافة</th><th>الطول</th><th>القرار</th></tr>
+              <tr><td>2 – 3</td><td>40</td><td>✅ نختار</td></tr>
+              <tr><td>1 – 2</td><td>50</td><td>✅ نختار</td></tr>
+              <tr><td>3 – 4</td><td>55</td><td>✅ نختار</td></tr>
+              <tr><td>1 – 4</td><td>60</td><td>❌ تعمل دورة 1–2–3–4</td></tr>
+              <tr><td>5 – 7</td><td>65</td><td>✅ نختار</td></tr>
+              <tr><td>3 – 6</td><td>75</td><td>✅ نختار</td></tr>
+              <tr><td>6 – 7</td><td>75</td><td>✅ نختار (اكتمل 6 حواف)</td></tr>
+              <tr><td>5–6 (80)، 1–3 (80)، 3–5 (85)، 4–6 (90)، 2–5 (120)، 3–7 (200)</td><td>—</td><td>❌ تعمل دورات / الشجرة اكتملت</td></tr>
+            </table></div>
+            <div class="formula">الطول الكلي = 40 + 50 + 55 + 65 + 75 + 75 = <b>360 كم</b><br>التكلفة = 360 × 2250 = <b>810,000 جنيه</b></div>
+            <div class="callout ok"><b>الإجابة:</b> الحواف: <b>1–2، 2–3، 3–4، 3–6، 5–7، 6–7</b> (6 حواف)، الطول <b>360 كم</b>، والتكلفة <b>810,000 جنيه</b>.</div>
+          </div>
+        </details>
+      </div>
+    </article>
+<article class="exam-q">
+      <h2><span class="qnum">س3</span> السؤال الثالث</h2>
+
+      <h3>(a) اتخاذ القرارات — مثال المخزون</h3>
+      <div class="q-block">
+        <p class="q-text">الطلب الأسبوعي لمنتج (10، 11، 12، 13) واحتمالاته (0.2، 0.3، 0.4، 0.1). سعر بيع الوحدة 8 جنيهات، وسعر تكلفتها 6 جنيهات، والوحدات التي لا تُباع آخر الأسبوع تصبح قيمتها صفرًا.<br>1) احسب المبيعات المتوقعة لهذا الأسبوع. 2) ما هو القرار الأمثل للكمية الواجب الاحتفاظ بها؟</p>
+        <details class="ans" open><summary>اعرض الحل</summary>
+          <div class="ans-body">
+            <p><b>1) المبيعات المتوقعة:</b></p>
+            <div class="formula">E(X) = Σ X·P(X) = (10×0.2) + (11×0.3) + (12×0.4) + (13×0.1)<br>= 2 + 3.3 + 4.8 + 1.3 = <b>11.4 وحدة</b></div>
+            <p><b>2) جدول الأرباح الشرطية:</b> ربح الوحدة المباعة = 8 − 6 = 2 جنيه، وخسارة الوحدة غير المباعة = 6 جنيه.</p>
+            <div class="tbl-wrap"><table class="tbl num">
+              <tr><th>الكمية المخزنة \\ الطلب</th><th>10</th><th>11</th><th>12</th><th>13</th><th>الربح المتوقع</th></tr>
+              <tr><td>A₁ = 10</td><td>20</td><td>20</td><td>20</td><td>20</td><td>20.0</td></tr>
+              <tr class="best"><td>A₂ = 11</td><td>14</td><td>22</td><td>22</td><td>22</td><td><b>20.4</b> ✅</td></tr>
+              <tr><td>A₃ = 12</td><td>8</td><td>16</td><td>24</td><td>24</td><td>18.4</td></tr>
+              <tr><td>A₄ = 13</td><td>2</td><td>10</td><td>18</td><td>26</td><td>13.2</td></tr>
+            </table></div>
+            <p class="muted">حساب القيمة المتوقعة للبديل A₂: (14×0.2)+(22×0.3)+(22×0.4)+(22×0.1) = 2.8+6.6+8.8+2.2 = 20.4.</p>
+            <div class="callout ok"><b>الإجابة:</b> المبيعات المتوقعة = <b>11.4 وحدة</b>، والقرار الأمثل هو تخزين <b>11 وحدة</b> (أعلى ربح متوقع = <b>20.4 جنيه</b>).<br><span class="muted">ملاحظة: لو السؤال بيقصد «المبيعات المتوقعة عند الكمية المثالية 11» فهي (10×0.2)+(11×0.8) = 10.8 وحدة؛ بينما 11.4 هي الطلب/المبيعات المتوقعة نظريًا قبل تحديد الكمية.</span></div>
+          </div>
+        </details>
+      </div>
+
+      <h3>(b) نموذج النقل — Transportation</h3>
+      <div class="q-block">
+        <p class="q-text">جدول تكاليف النقل من 3 مصانع إلى 3 مراكز (بالجنيه):<br>S₁: [20، 10، 6] عرض 200 | S₂: [4، 8، 24] عرض 300 | S₃: [12، 9، 20] عرض 500 | الطلب: D₁=600، D₂=200، D₃=200.<br>المطلوب: الحل بطريقة الركن الشمالي الغربي، طريقة أقل تكلفة، طريقة فوجل، ثم اختبار الأمثلية.</p>
+        <details class="ans" open><summary>اعرض الحل</summary>
+          <div class="ans-body">
+            <div class="tbl-wrap"><table class="tbl num">
+              <tr><th>المصانع \\ المراكز</th><th>D₁</th><th>D₂</th><th>D₃</th><th>Supply</th></tr>
+              <tr><td>S₁</td><td>20</td><td>10</td><td>6</td><td>200</td></tr>
+              <tr><td>S₂</td><td>4</td><td>8</td><td>24</td><td>300</td></tr>
+              <tr><td>S₃</td><td>12</td><td>9</td><td>20</td><td>500</td></tr>
+              <tr><td>Demand</td><td>600</td><td>200</td><td>200</td><td>1000</td></tr>
+            </table></div>
+            <p>العرض الكلي = 200+300+500 = 1000 = الطلب الكلي (600+200+200) → مسألة متوازنة. عدد الخلايا الأساسية = m+n−1 = 3+3−1 = <b>5</b>.</p>
+
+            <p><b>1) طريقة الركن الشمالي الغربي (North-West Corner):</b></p>
+            <div class="grid two">
+              <div class="tbl-wrap"><table class="tbl num alloc">
+                <tr><th></th><th>D₁</th><th>D₂</th><th>D₃</th></tr>
+                <tr><td>S₁</td><td><b>200</b> ×20</td><td></td><td></td></tr>
+                <tr><td>S₂</td><td><b>300</b> ×4</td><td></td><td></td></tr>
+                <tr><td>S₃</td><td><b>100</b> ×12</td><td><b>200</b> ×9</td><td><b>200</b> ×20</td></tr>
+              </table></div>
+              <div class="formula">T.C = 200×20 + 300×4 + 100×12 + 200×9 + 200×20<br>= 4000 + 1200 + 1200 + 1800 + 4000<br>= <b>12,200 جنيه</b></div>
+            </div>
+
+            <p><b>2) طريقة أقل تكلفة (Least Cost):</b></p>
+            <p class="muted">أرخص خلية هي S₂D₁ = 4 → 300 (S₂ خلص). ثم أرخص خلية متاحة S₁D₃ = 6 → 200 (D₃ وS₁ خلصوا). ثم S₃D₂ = 9 → 200 (D₂ خلص). ثم S₃D₁ = 12 → 300 (D₁ خلص).</p>
+            <div class="grid two">
+              <div class="tbl-wrap"><table class="tbl num alloc">
+                <tr><th></th><th>D₁</th><th>D₂</th><th>D₃</th></tr>
+                <tr><td>S₁</td><td></td><td>0*</td><td><b>200</b> ×6</td></tr>
+                <tr><td>S₂</td><td><b>300</b> ×4</td><td></td><td></td></tr>
+                <tr><td>S₃</td><td><b>300</b> ×12</td><td><b>200</b> ×9</td><td></td></tr>
+              </table></div>
+              <div class="formula">T.C = 300×4 + 200×6 + 200×9 + 300×12<br>= 1200 + 1200 + 1800 + 3600<br>= <b>7,800 جنيه</b></div>
+            </div>
+            <p class="muted">* الحل فيه 4 خلايا فقط (أقل من 5) = حالة تحلل (Degenerate)؛ نضيف خلية صفرية (مثلًا S₁D₂ = 0) لتكمل 5 خلايا، خاصة لو هنكمل بـ MODI.</p>
+
+            <p><b>3) طريقة فوجل (Vogel):</b></p>
+            <div class="tbl-wrap"><table class="tbl num alloc">
+              <tr><th></th><th>D₁</th><th>D₂</th><th>D₃</th></tr>
+              <tr><td>S₁</td><td></td><td>0*</td><td><b>200</b> ×6</td></tr>
+              <tr><td>S₂</td><td><b>300</b> ×4</td><td></td><td></td></tr>
+              <tr><td>S₃</td><td><b>300</b> ×12</td><td><b>200</b> ×9</td><td></td></tr>
+            </table></div>
+            <div class="formula">T.C = 300×4 + 200×6 + 200×9 + 300×12 = <b>7,800 جنيه</b></div>
+            <p class="muted">فروق فوجل الأولى: الصفوف (S₁=4، S₂=4، S₃=3)، الأعمدة (D₁=8، D₂=1، D₃=14) → أكبر فرق 14 عند D₃ → S₁D₃=200. ثم يتكرر التوزيع ليعطي نفس حل أقل تكلفة (300 عند S₂D₁، 200 عند S₃D₂، 300 عند S₃D₁).</p>
+
+            <p><b>4) اختبار الأمثلية (MODI):</b></p>
+            <p>بإضافة الخلية الصفرية S₁D₂=0، نحسب R وK للخلايا الأساسية: (S₁D₂): R₁+K₂=10، (S₁D₃): R₁+K₃=6، (S₂D₁): R₂+K₁=4، (S₃D₁): R₃+K₁=12، (S₃D₂): R₃+K₂=9.</p>
+            <div class="formula">نفرض R₁ = 0:<br>K₂ = 10، K₃ = 6<br>من S₃D₂: R₃ + 10 = 9 → R₃ = −1<br>من S₃D₁: −1 + K₁ = 12 → K₁ = 13<br>من S₂D₁: R₂ + 13 = 4 → R₂ = −9<br>إذن R = [0, −9, −1] ، K = [13, 10, 6]</div>
+            <p>تكاليف الفرصة للخلايا غير الأساسية: Δ = C − (R + K)</p>
+            <div class="tbl-wrap"><table class="tbl num">
+              <tr><th>الخلية</th><th>الحساب</th><th>Δ</th></tr>
+              <tr><td>S₁D₁</td><td>20 − (0 + 13)</td><td>+7</td></tr>
+              <tr><td>S₂D₂</td><td>8 − (−9 + 10)</td><td>+7</td></tr>
+              <tr><td>S₂D₃</td><td>24 − (−9 + 6)</td><td>+27</td></tr>
+              <tr><td>S₃D₃</td><td>20 − (−1 + 6)</td><td>+15</td></tr>
+            </table></div>
+            <p class="muted">(اختيار مكان الخلية الصفرية مهم في MODI: باختيار S₁D₂=0 تطلع كل الـ Δ موجبة مباشرة. لو اخترت مكانًا تاني زي S₁D₁=0 هيظهر Δ سالب (−7 عند S₁D₂) وتحتاج خطوة تحسين بقيمة θ=0 تنقل الخلية الصفرية لمكانها الصحيح، والتكلفة تفضل 7,800 — يعني نفس النتيجة الأمثل.)</p>
+            <div class="callout ok"><b>الإجابة النهائية:</b> كل تكاليف الفرصة موجبة (≥ 0) → الحل <b>أمثل</b>. أقل تكلفة = <b>7,800 جنيه</b> بطريقتي Least Cost و Vogel (متساويتان)، بينما NW Corner = 12,200 جنيه. التوزيع الأمثل: S₂D₁ = 300، S₁D₃ = 200، S₃D₂ = 200، S₃D₁ = 300.</div>
+            <p><b>ملاحظة للمقارنة:</b> NW Corner أعلى بتكلفة 12,200 − 7,800 = 4,400 جنيه لأنه يتجاهل التكاليف تمامًا.</p>
+          </div>
+        </details>
+      </div>
+    </article>
+</template>
+<template id="tpl-mock">
+<article class="exam-q">
+      <h2><span class="qnum">س1</span> السؤال الأول</h2>
+
+      <h3>(أ) صح أم خطأ مع ذكر السبب</h3>
+
+      <div class="q-block">
+        <p class="q-text">1) في مسألة Max، لو كل قيم Cj − Zj في الجدول بقت ≤ 0 يبقى وصلنا للحل الأمثل.</p>
+        <details class="ans"><summary>اعرض الإجابة</summary>
+          <div class="ans-body"><b class="ok-text">صح.</b> في Max بنوقف لما مفيش قيمة موجبة في صف Cj − Zj، يعني كل القيم ≤ 0. أي عمود موجب كان ممكن يحسّن Z، فلو مفيش موجب يبقى الحل الحالي هو الأفضل.</div>
+        </details>
+      </div>
+
+      <div class="q-block">
+        <p class="q-text">2) سعر الظل لمورد معيّن = القيمة المطلقة لـ Cj − Zj تحت عمود متغير الـ Slack بتاعه في الجدول النهائي.</p>
+        <details class="ans"><summary>اعرض الإجابة</summary>
+          <div class="ans-body"><b class="ok-text">صح.</b> في الجدول النهائي لمسألة Max، القيمة المطلقة لـ Cj − Zj تحت Sᵢ هي سعر ظل المورد i، ومعناها: لو زاد المتاح من المورد i بوحدة واحدة، تزيد Z بمقدار سعر الظل (طالما الأساس ما اتغيرش). ولو الـ Slack نفسه &gt; 0 (مورد مش مستهلك بالكامل) فسعر ظله = 0.</div>
+        </details>
+      </div>
+
+      <div class="q-block">
+        <p class="q-text">3) لو المسألة الأصلية (Primal) هي Max وفيها قيد من نوع ≥، فإن المتغير المقابل للقيد ده في الثنائية (Dual) لازم يكون ≥ 0.</p>
+        <details class="ans"><summary>اعرض الإجابة</summary>
+          <div class="ans-body"><b class="err-text">خطأ.</b> القيد ≥ في Primal (Max) بيقابله متغير في Dual يكون <b>≤ 0</b>. (أو نضيف متغير جديد Y′ = −Y ≥ 0 ونعوّض في القيود). أما القيد ≤ في Max فبيتقابله متغير ≥ 0.</div>
+        </details>
+      </div>
+
+      <div class="q-block">
+        <p class="q-text">4) في نموذج النقل، عدد الخلايا الأساسية = m + n − 1، ولو الحل طلع بعدد أقل من كده نضيف خلية صفرية (0).</p>
+        <details class="ans"><summary>اعرض الإجابة</summary>
+          <div class="ans-body"><b class="ok-text">صح.</b> عدد الخلايا الأساسية لازم يكون m + n − 1 (m = عدد المصادر، n = عدد المقاصد). لو الحل أقل من كده يبقى فيه <b>تحلل (Degeneracy)</b> ونضيف خلية صفرية بتكلفة 0 عشان نقدر نحسب R وK ونكمل MODI.</div>
+        </details>
+      </div>
+
+      <div class="q-block">
+        <p class="q-text">5) طريقة الركن الشمالي الغربي (North-West Corner) بتدّي دايمًا أقل تكلفة ممكنة.</p>
+        <details class="ans"><summary>اعرض الإجابة</summary>
+          <div class="ans-body"><b class="err-text">خطأ.</b> الركن الشمالي الغربي بيتجاهل التكاليف خالص وبيوزّع حسب الموقع، فغالبًا تكلفته أعلى. Least Cost و Vogel بياخدوا التكاليف في الاعتبار وبيعطوا تكلفة أقل (أو أمثل) — وفي مسألتنا الجاية: NW = 3690 بينما Least Cost و Vogel = 1890.</div>
+        </details>
+      </div>
+
+      <div class="q-block">
+        <p class="q-text">6) في الألعاب، لو MaxMin = MinMax تبقى اللعبة لها نقطة سرج وقيمة اللعبة هي القيمة المشتركة.</p>
+        <details class="ans"><summary>اعرض الإجابة</summary>
+          <div class="ans-body"><b class="ok-text">صح.</b> نقطة السرج (Saddle Point) بتحصل لما أعلى حد أدنى للاعب الصفوف يساوي أقل حد أعلى للاعب الأعمدة: MaxMin = MinMax، والقيمة المشتركة هي قيمة اللعبة، والاستراتيجية هنا نقية (بدون خلط).</div>
+        </details>
+      </div>
+
+      <div class="q-block">
+        <p class="q-text">7) شجرة التوصيل الصغرى لشبكة فيها 6 عُقد لازم تحتوي على 6 حواف.</p>
+        <details class="ans"><summary>اعرض الإجابة</summary>
+          <div class="ans-body"><b class="err-text">خطأ.</b> عدد الحواف = n − 1. لو n = 6 يبقى عدد الحواف <b>5</b>، ولو n = 7 يبقى 6 حواف.</div>
+        </details>
+      </div>
+
+      <div class="q-block">
+        <p class="q-text">8) في صفوف الانتظار لازم يكون معدل الخدمة μ أكبر من معدل الوصول λ.</p>
+        <details class="ans"><summary>اعرض الإجابة</summary>
+          <div class="ans-body"><b class="ok-text">صح.</b> لازم μ &gt; λ عشان النظام يستقر والطابور ميكبرش للانهاية. لو μ ≤ λ يبقى معدل الخدمة مش قادر يستوعب الوصول، والزمن المتوقع في النظام يبقى غير منتهٍ.</div>
+        </details>
+      </div>
+
+      <h3>(ب) البرمجة الخطية: صياغة + حل بياني + ثنائية</h3>
+      <div class="q-block">
+        <p class="q-text">مصنع بينتج نوعين من الأثاث A و B. كل وحدة من A محتاجة <b>ساعتين تصنيع + ساعة تجميع</b>، وكل وحدة من B محتاجة <b>ساعة تصنيع + ساعة تجميع</b>. المتاح أسبوعيًا: <b>16 ساعة تصنيع</b> و<b>10 ساعات تجميع</b>. ربح الوحدة من A = <b>40 جنيه</b> ومن B = <b>30 جنيه</b>.<br>المطلوب: (1) صياغة النموذج الرياضي. (2) الحل بالطريقة البيانية. (3) كتابة المسألة الثنائية (Dual).</p>
+        <details class="ans" open><summary>اعرض الحل خطوة بخطوة</summary>
+          <div class="ans-body">
+            <p><b>1) الصياغة:</b> نفرض X₁ = عدد وحدات A، X₂ = عدد وحدات B.</p>
+            <div class="formula">Max Z = 40X₁ + 30X₂<br>s.t.&nbsp; 2X₁ + X₂ ≤ 16&nbsp;&nbsp; (تصنيع)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; X₁ + X₂ ≤ 10&nbsp;&nbsp; (تجميع)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; X₁ , X₂ ≥ 0</div>
+
+            <p><b>2) الحل البياني — نحوّل القيود لمعادلات وهات نقطتين لكل خط:</b></p>
+            <div class="tbl-wrap"><table class="tbl num">
+              <tr><th>المعادلة</th><th>لو X₁ = 0</th><th>لو X₂ = 0</th><th>نوع المنطقة</th></tr>
+              <tr><td>2X₁ + X₂ = 16</td><td>X₂ = 16 → (0, 16)</td><td>X₁ = 8 → (8, 0)</td><td>≤ أسفل/يسار الخط</td></tr>
+              <tr><td>X₁ + X₂ = 10</td><td>X₂ = 10 → (0, 10)</td><td>X₁ = 10 → (10, 0)</td><td>≤ أسفل/يسار الخط</td></tr>
+            </table></div>
+
+            <div class="svg-wrap">
+              <svg viewBox="0 0 500 340" role="img" aria-label="حل سؤال البرمجة الخطية بيانيًا">
+                <defs><linearGradient id="gmk1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f9d8a" stop-opacity=".45"/><stop offset="1" stop-color="#5b4bdb" stop-opacity=".35"/></linearGradient></defs>
+                <line x1="55" y1="290" x2="465" y2="290" stroke="#9aa3b2" stroke-width="1.5"/>
+                <line x1="55" y1="290" x2="55" y2="20" stroke="#9aa3b2" stroke-width="1.5"/>
+                <text x="458" y="312" font-size="12" font-weight="700" fill="#6b7280">X₁</text>
+                <text x="40" y="24" font-size="12" font-weight="700" fill="#6b7280">X₂</text>
+                <g font-size="10" fill="#6b7280" text-anchor="middle">
+                  <text x="119" y="308">2</text><text x="183" y="308">4</text><text x="247" y="308">6</text><text x="311" y="308">8</text><text x="375" y="308">10</text><text x="439" y="308">12</text>
+                  <text x="47" y="264">2</text><text x="47" y="234">4</text><text x="47" y="204">6</text><text x="47" y="174">8</text><text x="47" y="144">10</text><text x="47" y="114">12</text><text x="47" y="84">14</text><text x="47" y="54">16</text>
+                </g>
+                <!-- feasible region A(0,0) B(8,0) C(6,4) D(0,10) -->
+                <polygon points="55,290 311,290 247,230 55,140" fill="url(#gmk1)" stroke="#0b7a6b" stroke-width="2.5"/>
+                <!-- 2X1+X2=16 -->
+                <line x1="55" y1="50" x2="311" y2="290" stroke="#2563eb" stroke-width="2.5"/>
+                <!-- X1+X2=10 -->
+                <line x1="55" y1="140" x2="375" y2="290" stroke="#e11d48" stroke-width="2.5"/>
+                <!-- vertices -->
+                <g font-size="11.5" font-weight="700" fill="#111827">
+                  <circle cx="55" cy="290" r="4" fill="#111827"/><text x="66" y="282">A(0,0)</text>
+                  <circle cx="311" cy="290" r="5" fill="#111827"/><text x="318" y="282">B(8,0)</text>
+                  <circle cx="247" cy="230" r="5.5" fill="#0b7a6b"/><text x="255" y="224">C(6,4)</text>
+                  <circle cx="55" cy="140" r="5" fill="#111827"/><text x="64" y="134">D(0,10)</text>
+                </g>
+                <g font-size="11" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">
+                  <text x="332" y="208" fill="#1d4ed8">2X₁+X₂=16</text>
+                  <text x="330" y="250" fill="#be123c">X₁+X₂=10</text>
+                </g>
+              </svg>
+              <div class="svg-legend"><span><i style="background:#0b7a6b"></i> منطقة الحل (A B C D)</span><span><i style="background:#2563eb"></i> قيد التصنيع</span><span><i style="background:#e11d48"></i> قيد التجميع</span></div>
+            </div>
+
+            <p><b>3) رؤوس منطقة الحل:</b></p>
+            <ul>
+              <li><b>A = (0, 0):</b> نقطة الأصل.</li>
+              <li><b>B = (8, 0):</b> تقاطع 2X₁ + X₂ = 16 مع X₂ = 0 → 2X₁ = 16 → X₁ = 8.</li>
+              <li><b>D = (0, 10):</b> تقاطع X₁ + X₂ = 10 مع X₁ = 0 → X₂ = 10.</li>
+              <li><b>C = (6, 4):</b> تقاطع القيدين. بطرح المعادلتين: (2X₁ + X₂) − (X₁ + X₂) = 16 − 10 → X₁ = 6، ثم 6 + X₂ = 10 → X₂ = 4.</li>
+            </ul>
+
+            <p><b>4) التعويض في دالة الهدف Z = 40X₁ + 30X₂:</b></p>
+            <div class="tbl-wrap"><table class="tbl num">
+              <tr><th>الرأس</th><th>X₁</th><th>X₂</th><th>Z = 40X₁ + 30X₂</th></tr>
+              <tr><td>A</td><td>0</td><td>0</td><td>0</td></tr>
+              <tr><td>B</td><td>8</td><td>0</td><td>40 × 8 = 320</td></tr>
+              <tr class="best"><td>C</td><td>6</td><td>4</td><td>240 + 120 = <b>360</b> ✅</td></tr>
+              <tr><td>D</td><td>0</td><td>10</td><td>30 × 10 = 300</td></tr>
+            </table></div>
+            <div class="callout ok"><b>الحل الأمثل:</b> عند النقطة <b>C (X₁ = 6، X₂ = 4)</b> وقيمة عظمى <b>Z = 360 جنيه</b>. تحقق: 2(6)+4 = 16 ✓، 6+4 = 10 ✓ (القيدان مقيّدان).</div>
+
+            <p><b>5) المسألة الثنائية (Dual):</b> الثنائية Min بمتغيرين Y₁ (للقيد الأول: التصنيع) و Y₂ (للقيد الثاني: التجميع).</p>
+            <div class="formula">Min W = 16Y₁ + 10Y₂<br>s.t.&nbsp; 2Y₁ + Y₂ ≥ 40<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Y₁ + Y₂ ≥ 30<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Y₁ , Y₂ ≥ 0</div>
+            <p class="muted">القواعد: RHS القيود (16، 10) → معاملات هدف Dual. معاملات X₁ (2، 1) → RHS القيد الأول 40. معاملات X₂ (1، 1) → RHS القيد الثاني 30. القيود ≤ في Max → متغيرات ≥ 0 وقيود ≥ في Min. ومن الجدول النهائي للسمبلكس (تحت) هتلاقي Y₁ = 10 و Y₂ = 20، و W = 16(10) + 10(20) = 360 = Z ✓.</p>
+          </div>
+        </details>
+      </div>
+    </article>
+<article class="exam-q">
+      <h2><span class="qnum">س2</span> السؤال الثاني</h2>
+
+      <h3>(أ) طريقة السمبلكس — على نفس مسألة السؤال الأول</h3>
+      <div class="q-block">
+        <p class="q-text">حل المسألة التالية بطريقة السمبلكس: Max Z = 40X₁ + 30X₂ &nbsp; s.t. &nbsp; 2X₁ + X₂ ≤ 16، &nbsp; X₁ + X₂ ≤ 10، &nbsp; X₁, X₂ ≥ 0. ثم اذكر القيم النهائية للمتغيرات وأسعار الظل.</p>
+        <details class="ans" open><summary>اعرض الحل بالجداول</summary>
+          <div class="ans-body">
+            <p><b>1) الصيغة القياسية:</b> نضيف متغير Slack لكل قيد ≤:</p>
+            <div class="formula">Max Z = 40X₁ + 30X₂ + 0S₁ + 0S₂<br>2X₁ + X₂ + S₁ = 16<br>X₁ + X₂ + S₂ = 10<br>X₁ , X₂ , S₁ , S₂ ≥ 0</div>
+
+            <p><b>2) الجدول الابتدائي:</b></p>
+            <div class="tbl-wrap"><table class="tbl simplex num">
+              <tr><th>Basis</th><th>CB</th><th>X₁ (40)</th><th>X₂ (30)</th><th>S₁ (0)</th><th>S₂ (0)</th><th>RHS</th><th>Ratio</th></tr>
+              <tr><td>S₁</td><td>0</td><td>2</td><td>1</td><td>1</td><td>0</td><td>16</td><td>16 ÷ 2 = 8</td></tr>
+              <tr><td>S₂</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>10</td><td>10 ÷ 1 = 10</td></tr>
+              <tr class="zj"><td>Zj</td><td></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td></td></tr>
+              <tr class="cjz"><td>Cj−Zj</td><td></td><td><b>40</b> ↑</td><td>30</td><td>0</td><td>0</td><td></td><td></td></tr>
+            </table></div>
+            <p><b>الدخول:</b> أكبر قيمة موجبة في Cj−Zj = 40 → العمود <b>X₁</b>. <b>الخروج:</b> أصغر Ratio موجب = 8 → الصف <b>S₁</b>. <b>المحور (Pivot)</b> = التقاطع = <b>2</b>.</p>
+
+            <p><b>3) الجدول الثاني (بعد أول Iteration):</b></p>
+            <div class="tbl-wrap"><table class="tbl simplex num">
+              <tr><th>Basis</th><th>CB</th><th>X₁ (40)</th><th>X₂ (30)</th><th>S₁ (0)</th><th>S₂ (0)</th><th>RHS</th><th>Ratio</th></tr>
+              <tr><td>X₁</td><td>40</td><td>1</td><td>1/2</td><td>1/2</td><td>0</td><td>8</td><td>8 ÷ 1/2 = 16</td></tr>
+              <tr><td>S₂</td><td>0</td><td>0</td><td>1/2</td><td>−1/2</td><td>1</td><td>2</td><td>2 ÷ 1/2 = 4</td></tr>
+              <tr class="zj"><td>Zj</td><td></td><td>40</td><td>20</td><td>20</td><td>0</td><td>320</td><td></td></tr>
+              <tr class="cjz"><td>Cj−Zj</td><td></td><td>0</td><td><b>10</b> ↑</td><td>−20</td><td>0</td><td></td><td></td></tr>
+            </table></div>
+            <p class="muted">العمليات: صف X₁ الجديد = صف S₁ القديم ÷ 2 = [1, 1/2, 1/2, 0, 8]. صف S₂ الجديد = الصف القديم − (1 × صف X₁ الجديد) = [0, 1/2, −1/2, 1, 2].</p>
+            <p><b>الدخول:</b> أكبر موجب في Cj−Zj = 10 → العمود <b>X₂</b>. <b>الخروج:</b> أصغر Ratio = 4 → الصف <b>S₂</b>. <b>المحور</b> = <b>1/2</b>.</p>
+
+            <p><b>4) الجدول الثالث (النهائي — بعد ثاني Iteration):</b></p>
+            <div class="tbl-wrap"><table class="tbl simplex num">
+              <tr><th>Basis</th><th>CB</th><th>X₁ (40)</th><th>X₂ (30)</th><th>S₁ (0)</th><th>S₂ (0)</th><th>RHS</th></tr>
+              <tr><td>X₂</td><td>30</td><td>0</td><td>1</td><td>−1</td><td>2</td><td>4</td></tr>
+              <tr><td>X₁</td><td>40</td><td>1</td><td>0</td><td>1</td><td>−1</td><td>6</td></tr>
+              <tr class="zj"><td>Zj</td><td></td><td>40</td><td>30</td><td>10</td><td>20</td><td>360</td></tr>
+              <tr class="cjz"><td>Cj−Zj</td><td></td><td>0</td><td>0</td><td>−10</td><td>−20</td><td></td></tr>
+            </table></div>
+            <p class="muted">العمليات: صف X₂ الجديد = صف S₂ القديم ÷ (1/2) = [0, 1, −1, 2, 4]. صف X₁ الجديد = صف X₁ القديم − (1/2 × صف X₂ الجديد) = [1, 0, 1, −1, 6].</p>
+            <div class="callout ok"><b>النتيجة:</b> كل Cj−Zj ≤ 0 → الحل أمثل. المتغيرات الأساسية: <b>X₁ = 6، X₂ = 4</b>، وغير الأساسية S₁ = S₂ = 0، و <b>Zmax = 360</b> (نفس الحل البياني ✓).<br><b>أسعار الظل:</b> |−10| = <b>10</b> للمورد الأول (التصنيع)، |−20| = <b>20</b> للمورد الثاني (التجميع). وده متسق مع الثنائية: Min W = 16(10) + 10(20) = 360.</div>
+          </div>
+        </details>
+      </div>
+
+      <h3>(ب) صفوف الانتظار</h3>
+      <div class="q-block">
+        <p class="q-text">في مكتب خدمة، العملاء يصلون بمعدل <b>4 عملاء في الساعة</b> (λ = 4)، والموظف الواحد يقدر يخدم بمعدل <b>6 عملاء في الساعة</b> (μ = 6).<br>المطلوب: (1) متوسط زمن انتظار العميل في الطابور Wq ومتوسط الزمن الكلي في النظام Ws. (2) لو المكتب شغال 10 ساعات يوميًا وتكلفة انتظار العميل 25 جنيه/ساعة، احسب تكلفة الانتظار اليومية. (3) لو معدل الخدمة زاد لـ 8 عملاء/ساعة (μ = 8)، احسب التوفير اليومي في تكلفة الانتظار.</p>
+        <details class="ans" open><summary>اعرض الحل</summary>
+          <div class="ans-body">
+            <p><b>1) الأزمنة (λ = 4، μ = 6):</b></p>
+            <div class="formula">Wq = 1/(μ − λ) − 1/μ = 1/(6 − 4) − 1/6 = 1/2 − 1/6 = <b>1/3 ساعة = 20 دقيقة</b><br>Ws = 1/(μ − λ) = 1/(6 − 4) = <b>1/2 ساعة = 30 دقيقة</b><br>تحقق: Ws = Wq + 1/μ = 1/3 + 1/6 = 1/2 ✓</div>
+            <p><b>2) تكلفة الانتظار اليومية:</b> عدد العملاء في اليوم = λ × ساعات العمل = 4 × 10 = 40 عميل. إجمالي ساعات الانتظار (على Ws زي طريقة المحاضرة) = 40 × 0.5 = 20 ساعة.</p>
+            <div class="formula">تكلفة الانتظار = 25 × 4 × 10 × (1/2) = <b>500 جنيه/يوم</b></div>
+            <p><b>3) لو μ = 8:</b></p>
+            <div class="formula">Wq = 1/(8 − 4) − 1/8 = 1/4 − 1/8 = 1/8 ساعة = 7.5 دقيقة<br>Ws = 1/(8 − 4) = 1/4 ساعة = 15 دقيقة<br>تكلفة الانتظار = 25 × 4 × 10 × (1/4) = <b>250 جنيه/يوم</b><br>التوفير = 500 − 250 = <b>250 جنيه/يوم</b> (قبل أي تكلفة إضافية للموظف)</div>
+            <div class="callout ok"><b>الإجابة:</b> Wq = 20 دقيقة، Ws = 30 دقيقة، تكلفة الانتظار 500 جنيه/يوم، ومع μ = 8 تبقى 250 جنيه/يوم — أي توفير 250 جنيه يوميًا.</div>
+          </div>
+        </details>
+      </div>
+    </article>
+<article class="exam-q">
+      <h2><span class="qnum">س3</span> السؤال الثالث</h2>
+
+      <h3>(أ) اتخاذ القرارات — تحت المخاطرة وعدم التأكد</h3>
+      <div class="q-block">
+        <p class="q-text">شركة تفكر في 4 بدائل استثمار A1، A2، A3، A4، والعائد (بالألف جنيه) بيعتمد على 3 حالات للطبيعة: S1 (ضعيف) احتمالها 0.2، S2 (متوسط) احتمالها 0.5، S3 (قوي) احتمالها 0.3. جدول العوائد:</p>
+        <div class="tbl-wrap"><table class="tbl num">
+          <tr><th>البديل</th><th>S1 (0.2)</th><th>S2 (0.5)</th><th>S3 (0.3)</th></tr>
+          <tr><td>A1</td><td>40</td><td>70</td><td>90</td></tr>
+          <tr><td>A2</td><td>20</td><td>80</td><td>110</td></tr>
+          <tr><td>A3</td><td>50</td><td>60</td><td>80</td></tr>
+          <tr><td>A4</td><td>35</td><td>68</td><td>100</td></tr>
+        </table></div>
+        <p class="q-text">المطلوب: اختر البديل الأمثل باستخدام: (1) القيمة المتوقعة (EMV). (2) Maximax. (3) Maximin. (4) Laplace. (5) Hurwicz بمعامل تفاؤل α = 0.7. (6) Minimax Regret.</p>
+        <details class="ans" open><summary>اعرض الحل</summary>
+          <div class="ans-body">
+            <p><b>1) القيمة المتوقعة (EMV) = Σ (العائد × الاحتمال):</b></p>
+            <div class="formula">A1: 40(0.2) + 70(0.5) + 90(0.3) = 8 + 35 + 27 = 70<br>A2: 20(0.2) + 80(0.5) + 110(0.3) = 4 + 40 + 33 = <b>77</b> ✅<br>A3: 50(0.2) + 60(0.5) + 80(0.3) = 10 + 30 + 24 = 64<br>A4: 35(0.2) + 68(0.5) + 100(0.3) = 7 + 34 + 30 = 71</div>
+            <p><b>2) Maximax (الأعلى من أعلى قيمة لكل بديل):</b> أعلى قيم: A1 = 90، A2 = 110، A3 = 80، A4 = 100 → <b>A2 (110)</b>.</p>
+            <p><b>3) Maximin (الأعلى من أقل قيمة لكل بديل):</b> أقل قيم: A1 = 40، A2 = 20، A3 = 50، A4 = 35 → <b>A3 (50)</b>.</p>
+            <p><b>4) Laplace (متوسط متساوي = مجموع الصف ÷ 3):</b></p>
+            <div class="formula">A1 = 200/3 = 66.67 &nbsp;|&nbsp; A2 = 210/3 = <b>70</b> ✅ &nbsp;|&nbsp; A3 = 190/3 = 63.33 &nbsp;|&nbsp; A4 = 203/3 = 67.67</div>
+            <p><b>5) Hurwicz (α = 0.7): H = 0.7 × أعلى + 0.3 × أقل:</b></p>
+            <div class="formula">A1: 0.7(90) + 0.3(40) = 63 + 12 = 75<br>A2: 0.7(110) + 0.3(20) = 77 + 6 = <b>83</b> ✅<br>A3: 0.7(80) + 0.3(50) = 56 + 15 = 71<br>A4: 0.7(100) + 0.3(35) = 70 + 10.5 = 80.5</div>
+            <p><b>6) Minimax Regret (سافاج):</b> أعلى قيمة في كل عمود: S1 = 50، S2 = 80، S3 = 110. الندم = أعلى قيمة في العمود − قيمة البديل:</p>
+            <div class="tbl-wrap"><table class="tbl num">
+              <tr><th>البديل</th><th>ندم S1</th><th>ندم S2</th><th>ندم S3</th><th>أكبر ندم</th></tr>
+              <tr><td>A1</td><td>50 − 40 = 10</td><td>80 − 70 = 10</td><td>110 − 90 = 20</td><td>20</td></tr>
+              <tr><td>A2</td><td>50 − 20 = 30</td><td>80 − 80 = 0</td><td>110 − 110 = 0</td><td>30</td></tr>
+              <tr><td>A3</td><td>50 − 50 = 0</td><td>80 − 60 = 20</td><td>110 − 80 = 30</td><td>30</td></tr>
+              <tr class="best"><td>A4</td><td>50 − 35 = 15</td><td>80 − 68 = 12</td><td>110 − 100 = 10</td><td><b>15</b> ✅</td></tr>
+            </table></div>
+            <p>أقل «أكبر ندم» = 15 → <b>A4</b>.</p>
+            <div class="callout ok"><b>الخلاصة:</b> لو الهدف تعظيم الربح المتوقع (أو Laplace أو Hurwicz أو Maximax) → <b>A2</b>. لو متشائم (Maximin) → <b>A3</b> (أقل مخاطرة: أسوأ نتيجة 50). ولو هدفك تقليل الندم (Regret) → <b>A4</b>. القرار بيعتمد على شخصية متخذ القرار، واكتب في الامتحان: «وفقًا لمعيار كذا يكون البديل كذا».</div>
+          </div>
+        </details>
+      </div>
+
+      <h3>(ب) نظرية الألعاب — استراتيجية مختلطة 2×2</h3>
+      <div class="q-block">
+        <p class="q-text">في لعبة بمصفوفة عائد للاعب الأول (الصفوف A1، A2) وللاعب الثاني (الأعمدة B1، B2):<br>A1: [5، 12] &nbsp;|&nbsp; A2: [14، 6].<br>المطلوب: هل توجد نقطة سرج؟ ولو لأ، أوجد الاستراتيجية المختلطة المثلى للاعبين وقيمة اللعبة V.</p>
+        <details class="ans" open><summary>اعرض الحل</summary>
+          <div class="ans-body">
+            <p><b>1) اختبار نقطة السرج:</b></p>
+            <div class="tbl-wrap"><table class="tbl num">
+              <tr><th></th><th>B1</th><th>B2</th><th>أقل رقم في الصف</th></tr>
+              <tr><td>A1</td><td>5</td><td>12</td><td>5</td></tr>
+              <tr><td>A2</td><td>14</td><td>6</td><td>6</td></tr>
+              <tr><td>أعلى رقم في العمود</td><td>14</td><td>12</td><td></td></tr>
+            </table></div>
+            <div class="formula">MaxMin = max(5, 6) = 6 &nbsp;&nbsp;|&nbsp;&nbsp; MinMax = min(14, 12) = 12 → 6 ≠ 12</div>
+            <p>إذن <b>لا توجد نقطة سرج</b> → نستخدم الاستراتيجية المختلطة.</p>
+            <p><b>2) احتمالات اللاعب الأول:</b> A1 بـ p، A2 بـ (1 − p). نساوي العائد المتوقع ضد كل عمود:</p>
+            <div class="formula">ضد B1: 5p + 14(1 − p) = 14 − 9p<br>ضد B2: 12p + 6(1 − p) = 6 + 6p<br>14 − 9p = 6 + 6p → 8 = 15p → <b>p = 8/15 ≈ 0.533</b><br>A2: 1 − p = 7/15 ≈ 0.467<br>V = 6 + 6(8/15) = 6 + 48/15 = <b>9.2</b></div>
+            <p><b>3) احتمالات اللاعب الثاني:</b> B1 بـ T، B2 بـ (1 − T). نساوي العائد ضد كل صف:</p>
+            <div class="formula">ضد A1: 5T + 12(1 − T) = 12 − 7T<br>ضد A2: 14T + 6(1 − T) = 6 + 8T<br>12 − 7T = 6 + 8T → 6 = 15T → <b>T = 2/5 = 0.4</b><br>B2: 1 − T = 3/5 = 0.6<br>V = 6 + 8(0.4) = <b>9.2</b> ✓</div>
+            <div class="callout ok"><b>الإجابة:</b> اللاعب الأول يلعب A1 بنسبة <b>8/15 (53.3%)</b> و A2 بنسبة <b>7/15 (46.7%)</b>؛ اللاعب الثاني يلعب B1 بنسبة <b>2/5 (40%)</b> و B2 بنسبة <b>3/5 (60%)</b>؛ وقيمة اللعبة <b>V = 9.2</b>. (تحقق سريع: 5(0.4)+12(0.6) = 9.2، و 14(0.4)+6(0.6) = 9.2 ✓).</div>
+          </div>
+        </details>
+      </div>
+    </article>
+<article class="exam-q">
+      <h2><span class="qnum">س4</span> السؤال الرابع</h2>
+
+      <h3>(أ) نموذج النقل — NW + Least Cost + Vogel + MODI</h3>
+      <div class="q-block">
+        <p class="q-text">جدول تكاليف النقل من 3 مصادر (S₁، S₂، S₃) إلى 3 مقاصد (D₁، D₂، D₃) بالجنيه:<br>S₁: [11، 2، 9] عرض 100 &nbsp;|&nbsp; S₂: [12، 15، 3] عرض 150 &nbsp;|&nbsp; S₃: [7، 14، 4] عرض 100.<br>الطلب: D₁ = 120، D₂ = 130، D₃ = 100.<br>المطلوب: الحل بطريقة الركن الشمالي الغربي، ثم أقل تكلفة، ثم فوجل، وأخيرًا اختبر الأمثلية بـ MODI.</p>
+        <details class="ans" open><summary>اعرض الحل خطوة بخطوة</summary>
+          <div class="ans-body">
+            <div class="tbl-wrap"><table class="tbl num">
+              <tr><th>المصادر \\ المقاصد</th><th>D₁</th><th>D₂</th><th>D₃</th><th>العرض</th></tr>
+              <tr><td>S₁</td><td>11</td><td>2</td><td>9</td><td>100</td></tr>
+              <tr><td>S₂</td><td>12</td><td>15</td><td>3</td><td>150</td></tr>
+              <tr><td>S₃</td><td>7</td><td>14</td><td>4</td><td>100</td></tr>
+              <tr><td>الطلب</td><td>120</td><td>130</td><td>100</td><td>350</td></tr>
+            </table></div>
+            <p>العرض الكلي = 100 + 150 + 100 = 350 = الطلب الكلي (120 + 130 + 100) → مسألة متوازنة. عدد الخلايا الأساسية = m + n − 1 = 3 + 3 − 1 = <b>5 خلايا</b>.</p>
+
+            <p><b>1) الركن الشمالي الغربي (NW Corner):</b></p>
+            <p class="muted">S₁D₁ = min(100، 120) = 100 (S₁ خلص، D₁ فضله 20) → S₂D₁ = 20 (D₁ خلص، S₂ فضله 130) → S₂D₂ = 130 (الاتنين خلصوا) → S₃D₃ = 100.</p>
+            <div class="tbl-wrap"><table class="tbl num alloc">
+              <tr><th></th><th>D₁</th><th>D₂</th><th>D₃</th></tr>
+              <tr><td>S₁</td><td><b>100</b> ×11</td><td></td><td></td></tr>
+              <tr><td>S₂</td><td><b>20</b> ×12</td><td><b>130</b> ×15</td><td></td></tr>
+              <tr><td>S₃</td><td></td><td></td><td><b>100</b> ×4</td></tr>
+            </table></div>
+            <div class="formula">T.C = 100×11 + 20×12 + 130×15 + 100×4 = 1100 + 240 + 1950 + 400 = <b>3690 جنيه</b></div>
+            <p class="muted">لاحظ: الحل ده فيه 4 خلايا بس (أقل من 5) = حالة تحلل (Degenerate)، فنضيف خلية صفرية لو أردنا اختبار الأمثلية عليه.</p>
+
+            <p><b>2) أقل تكلفة (Least Cost):</b></p>
+            <p class="muted">أرخص خلية في الجدول S₁D₂ = 2 → 100 (S₁ خلص، D₂ فضله 30). ثم S₂D₃ = 3 → 100 (D₃ خلص، S₂ فضله 50). ثم S₃D₃ = 4 غير متاح (D₃ خلص). ثم S₃D₁ = 7 → 100 (S₃ خلص، D₁ فضله 20). ثم S₂D₁ = 12 → 20 (D₁ خلص، S₂ فضله 30). ثم S₂D₂ = 15 → 30.</p>
+            <div class="tbl-wrap"><table class="tbl num alloc">
+              <tr><th></th><th>D₁</th><th>D₂</th><th>D₃</th></tr>
+              <tr><td>S₁</td><td></td><td><b>100</b> ×2</td><td></td></tr>
+              <tr><td>S₂</td><td><b>20</b> ×12</td><td><b>30</b> ×15</td><td><b>100</b> ×3</td></tr>
+              <tr><td>S₃</td><td><b>100</b> ×7</td><td></td><td></td></tr>
+            </table></div>
+            <div class="formula">T.C = 100×2 + 20×12 + 30×15 + 100×3 + 100×7 = 200 + 240 + 450 + 300 + 700 = <b>1890 جنيه</b></div>
+
+            <p><b>3) طريقة فوجل (Vogel):</b></p>
+            <ul>
+              <li>الفروق الأولى: الصفوف S₁ (9−2=7)، S₂ (12−3=9)، S₃ (7−4=3). الأعمدة D₁ (12−7=5)، D₂ (14−2=12)، D₃ (4−3=1). أكبر فرق <b>12</b> عند العمود D₂ → أرخص خلية فيه S₁D₂ = 2 → <b>100</b> (S₁ خلص).</li>
+              <li>بعد حذف S₁: فروق الصفوف S₂ (9)، S₃ (3)؛ الأعمدة D₁ (5)، D₂ (15−14=1)، D₃ (1). أكبر فرق <b>9</b> عند الصف S₂ → أرخص خلية S₂D₃ = 3 → <b>100</b> (D₃ خلص).</li>
+              <li>بعد حذف D₃: الصفوف S₂ (15−12=3)، S₃ (14−7=7)؛ الأعمدة D₁ (12−7=5)، D₂ (15−14=1). أكبر فرق <b>7</b> عند S₃ → أرخص خلية S₃D₁ = 7 → <b>100</b> (S₃ خلص).</li>
+              <li>الباقي عند S₂: D₁ = 20، D₂ = 30 → نفس توزيع Least Cost.</li>
+            </ul>
+            <div class="tbl-wrap"><table class="tbl num alloc">
+              <tr><th></th><th>D₁</th><th>D₂</th><th>D₃</th></tr>
+              <tr><td>S₁</td><td></td><td><b>100</b> ×2</td><td></td></tr>
+              <tr><td>S₂</td><td><b>20</b> ×12</td><td><b>30</b> ×15</td><td><b>100</b> ×3</td></tr>
+              <tr><td>S₃</td><td><b>100</b> ×7</td><td></td><td></td></tr>
+            </table></div>
+            <div class="formula">T.C = 100×2 + 20×12 + 30×15 + 100×3 + 100×7 = <b>1890 جنيه</b></div>
+
+            <p><b>4) اختبار الأمثلية بـ MODI (على حل الـ 5 خلايا):</b></p>
+            <p>الخلايا الأساسية: S₁D₂ (2)، S₂D₁ (12)، S₂D₂ (15)، S₂D₃ (3)، S₃D₁ (7). نفرض R₁ = 0 ونحل Rᵢ + Kⱼ = Cᵢⱼ:</p>
+            <div class="formula">S₁D₂: 0 + K₂ = 2 → K₂ = 2<br>S₂D₂: R₂ + 2 = 15 → R₂ = 13<br>S₂D₁: 13 + K₁ = 12 → K₁ = −1<br>S₂D₃: 13 + K₃ = 3 → K₃ = −10<br>S₃D₁: R₃ − 1 = 7 → R₃ = 8<br>إذن R = [0، 13، 8] &nbsp;،&nbsp; K = [−1، 2، −10]</div>
+            <p>تكاليف الفرصة للخلايا غير الأساسية: Δ = Cᵢⱼ − (Rᵢ + Kⱼ):</p>
+            <div class="tbl-wrap"><table class="tbl num">
+              <tr><th>الخلية</th><th>الحساب</th><th>Δ</th></tr>
+              <tr><td>S₁D₁</td><td>11 − (0 + (−1))</td><td>+12</td></tr>
+              <tr><td>S₁D₃</td><td>9 − (0 + (−10))</td><td>+19</td></tr>
+              <tr><td>S₃D₂</td><td>14 − (8 + 2)</td><td>+4</td></tr>
+              <tr><td>S₃D₃</td><td>4 − (8 + (−10))</td><td>+6</td></tr>
+            </table></div>
+            <div class="callout ok"><b>الإجابة النهائية:</b> كل قيم Δ موجبة (≥ 0) → الحل <b>أمثل</b>. أقل تكلفة نقل = <b>1890 جنيه</b> بطريقتي Least Cost و Vogel، بينما NW Corner = <b>3690 جنيه</b> (أعلى بـ 1800 جنيه). التوزيع الأمثل: S₁→D₂ = 100، S₂→D₁ = 20، S₂→D₂ = 30، S₂→D₃ = 100، S₃→D₁ = 100.</div>
+          </div>
+        </details>
+      </div>
+
+      <h3>(ب) شبكات الأعمال — شجرة التوصيل الصغرى (MST)</h3>
+      <div class="q-block">
+        <p class="q-text">شبكة فيها 6 مراكز (1 إلى 6)، والحواف وأطوالها (بالكم): 1–4: 5، 3–5: 5، 4–6: 6، 1–2: 7، 2–5: 7، 2–3: 8، 5–6: 8، 2–4: 9، 4–5: 15.<br>المطلوب: أوجد شجرة التوصيل الصغرى (MST)، وعدد الحواف، والطول الكلي، والتكلفة لو كان سعر الكيلومتر 1500 جنيه.</p>
+        <details class="ans" open><summary>اعرض الحل</summary>
+          <div class="ans-body">
+            <p><b>عدد الحواف المطلوب = n − 1 = 6 − 1 = 5 حواف.</b> نرتب الحواف من الأصغر للأكبر ونختار اللي مش بتعمل دورة (Kruskal):</p>
+            <div class="tbl-wrap"><table class="tbl num">
+              <tr><th>الحافة</th><th>الطول (كم)</th><th>القرار</th></tr>
+              <tr><td>1 – 4</td><td>5</td><td>✅ نختار</td></tr>
+              <tr><td>3 – 5</td><td>5</td><td>✅ نختار</td></tr>
+              <tr><td>4 – 6</td><td>6</td><td>✅ نختار</td></tr>
+              <tr><td>1 – 2</td><td>7</td><td>✅ نختار</td></tr>
+              <tr><td>2 – 5</td><td>7</td><td>✅ نختار (اكتمل 5 حواف)</td></tr>
+              <tr><td>2 – 3</td><td>8</td><td>❌ دورة 2–5–3</td></tr>
+              <tr><td>5 – 6</td><td>8</td><td>❌ دورة 5–2–1–4–6</td></tr>
+              <tr><td>2 – 4</td><td>9</td><td>❌ دورة 2–1–4</td></tr>
+              <tr><td>4 – 5</td><td>15</td><td>❌ دورة</td></tr>
+            </table></div>
+            <div class="formula">الطول الكلي = 5 + 5 + 6 + 7 + 7 = <b>30 كم</b><br>التكلفة = 30 × 1500 = <b>45,000 جنيه</b></div>
+            <div class="callout ok"><b>الإجابة:</b> الحواف المختارة: <b>1–4، 3–5، 4–6، 1–2، 2–5</b> (5 حواف)، الطول الكلي <b>30 كم</b>، والتكلفة <b>45,000 جنيه</b>.</div>
+          </div>
+        </details>
+      </div>
+    </article>
+</template>
+
+<script>
+/* ============================================================
+   بطاقات «الجداول والقوانين» — تاب جديد جوه البطاقات التعليمية
+   ============================================================ */
+const FORMULA_CARDS = [
+  {
+    id:'fx:0', ch:'fx',
+    q:'جدول السمبلكس — إيه الرؤوس والأعمدة الأساسية؟',
+    a:`<table class="tbl simplex">
+      <tr><th>Basis</th><th>CB</th><th>X₁</th><th>X₂</th><th>S₁</th><th>S₂</th><th>RHS</th><th>Ratio</th></tr>
+      <tr><td>S₁</td><td>0</td><td>2</td><td>1</td><td>1</td><td>0</td><td>16</td><td>16 ÷ 2</td></tr>
+      <tr><td>S₂</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>10</td><td>10 ÷ 1</td></tr>
+      <tr class="zj"><td>Zj</td><td></td><td colspan="4">Σ (CB × العمود)</td><td>Z</td><td></td></tr>
+      <tr class="cjz"><td>Cj−Zj</td><td></td><td colspan="4">Cj − Zj</td><td></td><td></td></tr>
+    </table>
+    <ul>
+      <li><b>Basis:</b> المتغيرات الأساسية (اللي في الحل حاليًا).</li>
+      <li><b>CB:</b> معامل المتغير الأساسي في دالة الهدف.</li>
+      <li><b>RHS:</b> قيمة المتغير الأساسي في الحل الحالي.</li>
+      <li><b>Ratio:</b> RHS ÷ معامل عمود المحور (للموجب فقط).</li>
+    </ul>`
+  },
+  {
+    id:'fx:1', ch:'fx',
+    q:'إزاي تختار عمود الدخول وصف الخارج في السمبلكس (Max)؟',
+    a:`<ul>
+      <li><b>عمود الدخول:</b> أكبر قيمة <b>موجبة</b> في صف Cj − Zj (العمود اللي بيعطي أكبر تحسين لـ Z).</li>
+      <li><b>صف الخارج:</b> احسب لكل صف Ratio = RHS ÷ معامل الصف في عمود الدخول (المعاملات الموجبة فقط) → اختر <b>أصغر Ratio</b>.</li>
+      <li><b>رقم المحور (Pivot):</b> تقاطع عمود الدخول مع صف الخارج.</li>
+      <li>صف المحور الجديد = صف المحور القديم ÷ رقم المحور.</li>
+      <li>باقي الصفوف الجديدة = الصف القديم − (معامل عمود الدخول × صف المحور الجديد).</li>
+    </ul>`
+  },
+  {
+    id:'fx:2', ch:'fx',
+    q:'إمتى نوقف السمبلكس؟ وإزاي نقرأ الحل النهائي؟',
+    a:`<ul>
+      <li><b>في Max:</b> نتوقف لما كل قيم Cj − Zj تصبح <b>≤ 0</b> (مفيش موجب).</li>
+      <li><b>في Min:</b> نتوقف لما كل قيم Cj − Zj تصبح <b>≥ 0</b> (مفيش سالب).</li>
+      <li><b>قيم المتغيرات:</b> المتغيرات الأساسية بتأخذ قيم RHS، وغير الأساسية = 0.</li>
+      <li><b>قيمة Z:</b> رقم RHS في صف Zj.</li>
+    </ul>
+    <div class="formula">في الجدول النهائي (0, 0, −10, −20, 360) → Zmax = 360</div>`
+  },
+  {
+    id:'fx:3', ch:'fx',
+    q:'جدول تحويل Primal (Max) → Dual (Min)',
+    a:`<table class="tbl">
+      <tr><th>Primal (Max)</th><th>Dual (Min)</th></tr>
+      <tr><td>معاملات دالة الهدف</td><td>RHS قيود Dual</td></tr>
+      <tr><td>RHS القيود</td><td>معاملات دالة هدف Dual</td></tr>
+      <tr><td>كل قيد (≤) → متغير Yᵢ</td><td>Yᵢ ≥ 0 (وقيود Dual ≥)</td></tr>
+      <tr><td>كل متغير Xⱼ ≥ 0</td><td>قيد ≥ في Dual</td></tr>
+    </table>
+    <p><b>الخلاصة:</b> Max → Min · قيود ≤ → قيود ≥ · RHS ↔ الهدف · مصفوفة المعاملات بتتقلب (Transpose).</p>`
+  },
+  {
+    id:'fx:4', ch:'fx',
+    q:'مثال ثنائية في سطرين: Max Z = 40X₁ + 30X₂ (2X₁+X₂ ≤ 16، X₁+X₂ ≤ 10)',
+    a:`<div class="formula">Dual: Min W = 16Y₁ + 10Y₂<br>s.t. 2Y₁ + Y₂ ≥ 40<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Y₁ + Y₂ ≥ 30<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Y₁ , Y₂ ≥ 0</div>
+    <ul>
+      <li>RHS القيود (16، 10) → معاملات Min.</li>
+      <li>معاملات X₁ (2، 1) → RHS أول قيد = 40 (معامل X₁ في الهدف).</li>
+      <li>معاملات X₂ (1، 1) → RHS تاني قيد = 30.</li>
+      <li>من الجدول النهائي: Y₁ = 10، Y₂ = 20 → W = 16(10) + 10(20) = 360 = Z ✓</li>
+    </ul>`
+  },
+  {
+    id:'fx:5', ch:'fx',
+    q:'أسعار الظل (Shadow Prices) — منين بنجيبها ومعناها إيه؟',
+    a:`<ul>
+      <li>في الجدول النهائي لمسألة <b>Max</b>: سعر ظل المورد i = <b>القيمة المطلقة</b> لـ Cj − Zj تحت عمود الـ Slack بتاعه Sᵢ.</li>
+      <li>الجدول النهائي فيه S₁ = −10، S₂ = −20 → أسعار الظل: <b>10</b> و<b>20</b>.</li>
+      <li><b>معناها:</b> لو زاد المتاح من المورد i بوحدة واحدة، الربح Z يزيد بمقدار سعر الظل (طالما الأساس ما اتغيرش).</li>
+      <li>لو الـ Slack في الحل النهائي <b>&gt; 0</b> (مورد مش مستهلك بالكامل) → سعر ظله = <b>0</b>.</li>
+      <li><b>قيد غير مقيّد (Non-binding)</b> = فيه Slack موجب = سعر ظله صفر.</li>
+    </ul>`
+  },
+  {
+    id:'fx:6', ch:'fx',
+    q:'الحل البياني في 6 خطوات',
+    a:`<ol>
+      <li><b>حوّل</b> كل قيد لمتباينة/معادلة.</li>
+      <li><b>هات نقطتين</b> لكل خط: ضع X₁ = 0 ثم X₂ = 0.</li>
+      <li><b>ارسم</b> الخطين على المحاور (الربع الأول).</li>
+      <li><b>حدد المنطقة:</b> ≤ أسفل/يسار الخط · ≥ أعلى/يمين الخط.</li>
+      <li><b>هات الرؤوس:</b> تقاطعات القيود مع المحاور + تقاطع الخطوط مع بعض.</li>
+      <li><b>عوّض</b> كل رأس في Z واختر الأعلى (Max) أو الأقل (Min).</li>
+    </ol>`
+  },
+  {
+    id:'fx:7', ch:'fx',
+    q:'جدول طرق النقل الثلاثة — الفرق بينهم في سطر',
+    a:`<table class="tbl">
+      <tr><th>الطريقة</th><th>بتبدأ منين؟</th><th>الفكرة</th></tr>
+      <tr><td>NW Corner</td><td>أعلى الشمال (S₁D₁)</td><td>وزّع min(عرض، طلب) وحرّك يمين/تحت — بتتجاهل التكاليف</td></tr>
+      <tr><td>Least Cost</td><td>أرخص خلية في الجدول كله</td><td>وزّع فيها واشطب الصف/العمود اللي خلص وكرر</td></tr>
+      <tr><td>Vogel</td><td>أكبر فرق بين أقل تكلفتين</td><td>احسب فرق لكل صف/عمود → اختر الأكبر → وزّع على أرخص خلية فيه</td></tr>
+    </table>
+    <p><b>بعد أي طريقة:</b> التكلفة = Σ (الكمية × تكلفة الخلية)، وعدد الخلايا لازم m + n − 1.</p>`
+  },
+  {
+    id:'fx:8', ch:'fx',
+    q:'قواعد النقل اللي متتنسيش قبل الامتحان',
+    a:`<ul>
+      <li><b>متوازنة؟</b> مجموع العرض = مجموع الطلب. لو لأ → أضف صف/عمود وهمي (Dummy) بتكلفة 0.</li>
+      <li><b>عدد الخلايا الأساسية = m + n − 1</b> (مش m + n).</li>
+      <li>لو الحل أقل من m + n − 1 → <b>Degeneracy</b> → أضف خلية صفرية (0).</li>
+      <li>التكلفة النهائية = Σ (كمية × تكلفة الخلية الأساسية).</li>
+      <li>الخلية اللي مش أساسية (فاضية) تكلفتها في الحل = 0.</li>
+    </ul>`
+  },
+  {
+    id:'fx:9', ch:'fx',
+    q:'MODI — إزاي تختبر الأمثلية وتعمل التحسين؟',
+    a:`<ol>
+      <li>ابدأ بحل أساسي عدد خلاياه = m + n − 1.</li>
+      <li>عيّن Rᵢ و Kⱼ للخلايا الأساسية من: <b>Rᵢ + Kⱼ = Cᵢⱼ</b>، وابدأ R₁ = 0.</li>
+      <li>احسب تكلفة الفرصة للخلايا غير الأساسية: <b>Δᵢⱼ = Cᵢⱼ − (Rᵢ + Kⱼ)</b>.</li>
+      <li>لو كل Δ <b>≥ 0</b> → الحل <b>أمثل</b> (توقف).</li>
+      <li>لو فيه Δ سالب → اختر أكتر خلية سالبة، اعمل <b>حلقة (Loop)</b> بعلامات + و−، و θ = أقل كمية في الخلايا اللي عليها −، ثم اجمع/اطرح θ وأعد الحساب.</li>
+    </ol>`
+  },
+  {
+    id:'fx:10', ch:'fx',
+    q:'جدول معايير القرار — القانون في سطر',
+    a:`<table class="tbl">
+      <tr><th>المعيار</th><th>القانون</th><th>الاختيار</th></tr>
+      <tr><td>Maximax</td><td>أعلى قيمة في كل بديل</td><td>أعلى رقم (متفائل)</td></tr>
+      <tr><td>Maximin</td><td>أقل قيمة في كل بديل</td><td>أعلى رقم (متشائم)</td></tr>
+      <tr><td>Laplace</td><td>مجموع الصف ÷ عدد الحالات</td><td>أعلى متوسط</td></tr>
+      <tr><td>Hurwicz</td><td>α×أعلى + (1−α)×أقل</td><td>أعلى H</td></tr>
+      <tr><td>Maximax Regret</td><td>أعلى قيمة في العمود − الخلية، ثم أكبر ندم لكل بديل</td><td>أقل «أكبر ندم»</td></tr>
+    </table>`
+  },
+  {
+    id:'fx:11', ch:'fx',
+    q:'جدول أرباح المخزون — القانون السريع',
+    a:`<ul>
+      <li>ربح الوحدة المباعة = سعر البيع − التكلفة = 8 − 6 = <b>2</b>.</li>
+      <li>خسارة الوحدة اللي ما اتباعتش = التكلفة = <b>6</b>.</li>
+      <li>الربح = (الكمية المباعة × 2) − (الكمية غير المباعة × 6).</li>
+    </ul>
+    <table class="tbl num">
+      <tr><th>الكمية \\ الطلب</th><th>10</th><th>11</th><th>12</th><th>13</th></tr>
+      <tr><td>A₂ = 11</td><td>14</td><td>22</td><td>22</td><td>22</td></tr>
+    </table>
+    <p>الربح المتوقع لـ A₂ = 14(0.2)+22(0.8) = <b>20.4</b> ← الأمثل.</p>`
+  },
+  {
+    id:'fx:12', ch:'fx',
+    q:'القيمة المتوقعة E(X)',
+    a:`<div class="formula">E(X) = Σ [ X × P(X) ]</div>
+    <p><b>مثال:</b> الطلب (10، 11، 12، 13) باحتمالات (0.2، 0.3، 0.4، 0.1):</p>
+    <div class="formula">E(X) = 10(0.2) + 11(0.3) + 12(0.4) + 13(0.1)<br>= 2 + 3.3 + 4.8 + 1.3 = <b>11.4 وحدة</b></div>
+    <p>وفي القرارات: القيمة المتوقعة للبديل = Σ (عائد البديل في الحالة × احتمال الحالة) → اختر الأعلى في الأرباح.</p>`
+  },
+  {
+    id:'fx:13', ch:'fx',
+    q:'نقطة السرج (Saddle Point) في الألعاب',
+    a:`<ul>
+      <li><b>الصفوف:</b> لكل صف أقل رقم → ثم اختر <b>أعلى</b> حد أدنى = MaxMin.</li>
+      <li><b>الأعمدة:</b> لكل عمود أعلى رقم → ثم اختر <b>أقل</b> حد أعلى = MinMax.</li>
+      <li>لو <b>MaxMin = MinMax</b> → نقطة سرج، وقيمة اللعبة = القيمة المشتركة، والاستراتيجية نقية.</li>
+      <li>لو <b>≠</b> → لا يوجد سرج → استراتيجية مختلطة.</li>
+    </ul>
+    <p><b>مثال:</b> [[5, 12], [14, 6]] → MaxMin = 6، MinMax = 12 → لا سرج.</p>`
+  },
+  {
+    id:'fx:14', ch:'fx',
+    q:'الاستراتيجية المختلطة 2×2 — القوانين',
+    a:`<table class="tbl num">
+      <tr><th></th><th>B1</th><th>B2</th></tr>
+      <tr><td>A1</td><td>a</td><td>b</td></tr>
+      <tr><td>A2</td><td>c</td><td>d</td></tr>
+    </table>
+    <div class="formula">p = (d − c) / (a + d − b − c)<br>T = (d − b) / (a + d − b − c)<br>V = p·T·a + p·(1−T)·b + (1−p)·T·c + (1−p)·(1−T)·d</div>
+    <p><b>وبالخطوات:</b> ساوِ عائد اللاعب الأول ضد B1 و B2 → p. وساوِ عائد اللاعب الثاني ضد A1 و A2 → T. وبعدها V من أي معادلة.</p>
+    <p><b>مثال دا:</b> [[5,12],[14,6]] → p = 8/15، T = 2/5، V = 9.2.</p>`
+  },
+  {
+    id:'fx:15', ch:'fx',
+    q:'MST (شجرة التوصيل الصغرى) — Kruskal في 4 خطوات',
+    a:`<ol>
+      <li><b>رتّب</b> كل الحواف من الأصغر للأكبر.</li>
+      <li><b>ابدأ</b> بأصغر حافة وضيفها.</li>
+      <li><b>كمّل</b> بالترتيب: لو الحافة هتعمل دورة (Loop) → ارفضها، غير كده اقبلها.</li>
+      <li><b>توقف</b> لما يكون عندك <b>n − 1</b> حافة (كل العُقد اتوصلت).</li>
+    </ol>
+    <div class="formula">التكلفة = الطول الكلي (كم) × تكلفة الكيلومتر</div>
+    <p><b>مثال:</b> n = 7 → 6 حواف → 360 كم → 360 × 2250 = 810,000 جنيه.</p>`
+  },
+  {
+    id:'fx:16', ch:'fx',
+    q:'صفوف الانتظار — قانون Wq و Ws',
+    a:`<div class="formula">Wq = 1/(μ − λ) − 1/μ<br>Ws = 1/(μ − λ)<br>Ws = Wq + 1/μ</div>
+    <ul>
+      <li><b>λ</b> = معدل الوصول (عدد الوحدات في الساعة).</li>
+      <li><b>μ</b> = معدل الخدمة (عدد الوحدات اللي الخدمة تخلصها في الساعة).</li>
+      <li>لازم <b>μ &gt; λ</b> عشان النظام يستقر.</li>
+      <li>Wq = زمن الانتظار في الطابور، Ws = الزمن الكلي في النظام (انتظار + خدمة).</li>
+    </ul>`
+  },
+  {
+    id:'fx:17', ch:'fx',
+    q:'جدول تكلفة الانتظار والعمالة — مثال الميناء',
+    a:`<table class="tbl num">
+      <tr><th>العمال</th><th>μ</th><th>Ws = 1/(μ−λ)</th><th>انتظار/يوم</th><th>أجور/يوم</th><th>الإجمالي</th></tr>
+      <tr><td>150</td><td>3</td><td>1</td><td>1200</td><td>900</td><td>2100</td></tr>
+      <tr class="best"><td>200</td><td>4</td><td>1/2</td><td>600</td><td>1200</td><td><b>1800</b> ✅</td></tr>
+      <tr><td>250</td><td>5</td><td>1/3</td><td>400</td><td>1500</td><td>1900</td></tr>
+      <tr><td>300</td><td>6</td><td>1/4</td><td>300</td><td>1800</td><td>2100</td></tr>
+    </table>
+    <div class="formula">تكلفة الانتظار = سعر الساعة × λ × ساعات العمل × Ws<br>الأجور = أجر العامل/ساعة × ساعات العمل × عدد العمال<br>الإجمالي = انتظار + أجور → اختر <b>الأقل</b></div>`
+  },
+  {
+    id:'fx:18', ch:'fx',
+    q:'إمتى Graphical وإمتى Simplex؟',
+    a:`<ul>
+      <li><b>Graphical:</b> متغيران (وفي المحاضرة: حتى 3 متغيرات على الأكثر — الثالث يُرسم بزاوية 45°).</li>
+      <li><b>Simplex:</b> أي عدد متغيرات، وعمليًا عند 3 متغيرات أو أكثر.</li>
+      <li>الاتنين بيوصلوا لنفس الحل الأمثل لو طبقت الخطوات صح.</li>
+      <li>لو الامتحان طلب Min بالطريقة الجبرية: حوّلها لـ Max بالثنائية ثم Simplex (ملاحظة المحاضرة).</li>
+    </ul>`
+  },
+  {
+    id:'fx:19', ch:'fx',
+    q:'قبل الامتحان: 8 أخطاء بتضيّع درجات',
+    a:`<ul>
+      <li>نسيت تضيف متغير Slack لكل قيد ≤ قبل السمبلكس.</li>
+      <li>حسبت Ratio لمعامل سالب أو صفر (للموجب فقط).</li>
+      <li>وقفت في Max قبل ما كل Cj − Zj تبقى ≤ 0.</li>
+      <li>نسيت تنقل RHS/الهدف صح في الثنائية أو عكست ≤/≥.</li>
+      <li>في النقل: استخدمت m + n بدل m + n − 1، أو ما ضفتش الخلية الصفرية.</li>
+      <li>في MODI: حسبت R + K − C بدل C − (R + K).</li>
+      <li>في اللعبة: خلطت بين MaxMin و MinMax — ولو مش متساويين مفيش سرج.</li>
+      <li>في MST: نسيت n − 1 حافة أو قبلت حافة بتعمل دورة.</li>
+    </ul>`
+  },
+  {
+    id:'fx:20', ch:'fx',
+    q:'جدول مثال النقل في المحاضرة — النواتج اللي تتكرر',
+    a:`<table class="tbl num">
+      <tr><th></th><th>D₁</th><th>D₂</th><th>D₃</th><th>عرض</th></tr>
+      <tr><td>S₁</td><td>20</td><td>10</td><td>6</td><td>200</td></tr>
+      <tr><td>S₂</td><td>4</td><td>8</td><td>24</td><td>300</td></tr>
+      <tr><td>S₃</td><td>12</td><td>9</td><td>20</td><td>500</td></tr>
+      <tr><td>طلب</td><td>600</td><td>200</td><td>200</td><td>1000</td></tr>
+    </table>
+    <ul>
+      <li>NW Corner = <b>12,200</b> جنيه.</li>
+      <li>Least Cost = <b>7,800</b> جنيه.</li>
+      <li>Vogel = <b>7,800</b> جنيه (الأفضل).</li>
+      <li>التكلفة = 300×4 + 200×6 + 200×9 + 300×12 = 7,800.</li>
+    </ul>`
+  }
+];
+</script>
+<script>
+(function(){
+'use strict';
+/* ============================================================
+   ليلة الامتحان — صفحة مستقلة بوضع التركيز (ADHD)
+   ============================================================ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function shuffle(a){ a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function scrollTop(){ try{ window.scrollTo({ top:0, behavior:'smooth' }); }catch(e){ window.scrollTo(0,0); } }
+
+const KEY = 'asaleeb_adhd_v1';
+const FX = (typeof FORMULA_CARDS !== 'undefined') ? FORMULA_CARDS : [];
+
+function defaultState(){
+  return { miss:{}, fx:{}, lastIdx:0, mockIdx:0, quizBest:0, active:null, theme:'dark' };
+}
+function loadState(){
+  const def = defaultState();
+  try{
+    const o = JSON.parse(localStorage.getItem(KEY) || '{}') || {};
+    return {
+      miss: (o.miss && typeof o.miss === 'object') ? o.miss : {},
+      fx: (o.fx && typeof o.fx === 'object') ? o.fx : {},
+      lastIdx: Math.max(0, o.lastIdx | 0),
+      mockIdx: Math.max(0, o.mockIdx | 0),
+      quizBest: Math.max(0, o.quizBest | 0),
+      active: (typeof o.active === 'string' && o.active) ? o.active : null,
+      theme: (o.theme === 'light') ? 'light' : 'dark'
+    };
+  }catch(e){ return def; }
+}
+let ST = loadState();
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(ST)); }catch(e){} }
+
+/* ============================================================
+   المهام الصغيرة (خطوة واحدة في المرة)
+   ============================================================ */
+const MISSIONS = [
+  { id:'m1',  tab:'fx',   start:0,  count:3,  min:3,  title:'📐 ابدأ خفيف: 3 بطاقات سمبلكس', sub:'جدول السمبلكس + إزاي تختار المحور + قاعدة التوقف' },
+  { id:'m2',  tab:'last', start:0,  count:5,  min:5,  title:'🏆 آخر سنة: صح/خطأ (5 فقرات)', sub:'اقرأ الفقرة، احكم، وبعدين شوف السبب' },
+  { id:'m3',  tab:'mock', start:0,  count:8,  min:5,  title:'🎯 المتوقع: صح/خطأ (8 فقرات)', sub:'نفس فكرة الامتحان — 8 جمل قصيرة' },
+  { id:'m4',  tab:'last', start:5,  count:1,  min:8,  title:'🏆 آخر سنة: برمجة خطية بيانيًا + الثنائية', sub:'ارسم في دماغك، وبعدين شوف الحل' },
+  { id:'m5',  tab:'fx',   start:3,  count:3,  min:3,  title:'📐 بطاقات: تحويل الثنائية + أسعار الظل', sub:'3 بطاقات بس' },
+  { id:'m6',  tab:'mock', start:8,  count:1,  min:8,  title:'🎯 المتوقع: برمجة خطية بيانيًا + Dual', sub:'نفس نوع سؤال آخر سنة — تثبيت' },
+  { id:'m7',  tab:'mock', start:9,  count:1,  min:8,  title:'🎯 المتوقع: السمبلكس بجدولين', sub:'اختَر عمود الدخول وصف الخارج' },
+  { id:'m8',  tab:'last', start:6,  count:1,  min:5,  title:'⏳ آخر سنة: عمال الميناء (طوابير)', sub:'Wq = 1/(μ−λ) − 1/μ و Ws = 1/(μ−λ)' },
+  { id:'m9',  tab:'mock', start:10, count:1,  min:5,  title:'⏳ المتوقع: صفوف الانتظار + التكلفة', sub:'نفس القانون بأرقام جديدة' },
+  { id:'m10', tab:'fx',   start:16, count:2,  min:3,  title:'📐 بطاقتين: قانون الطوابير + جدول الميناء', sub:'قبل ما تنساهم' },
+  { id:'m11', tab:'mock', start:11, count:1,  min:8,  title:'🎯 المتوقع: القرارات — 6 معايير', sub:'EV، Maximax، Maximin، Laplace، Hurwicz، Regret' },
+  { id:'m12', tab:'last', start:8,  count:1,  min:5,  title:'🏆 آخر سنة: المخزون والقيمة المتوقعة', sub:'11.4 وحدة → 11 وحدة → ربح 20.4' },
+  { id:'m13', tab:'fx',   start:10, count:3,  min:3,  title:'📐 بطاقات: معايير القرار + المخزون + E(X)', sub:'3 بطاقات' },
+  { id:'m14', tab:'mock', start:12, count:1,  min:5,  title:'🎯 المتوقع: لعبة 2×2 مختلطة', sub:'مفيش سرج → p و T و V' },
+  { id:'m15', tab:'fx',   start:13, count:3,  min:3,  title:'📐 بطاقات: الألعاب + MST', sub:'نقطة السرج، الاستراتيجية المختلطة، كروسكال' },
+  { id:'m16', tab:'mock', start:13, count:1,  min:10, title:'🚚 المتوقع: النقل الكامل (NW + Least Cost + Vogel + MODI)', sub:'أطول سؤال — خد وقتك، خطوة خطوة' },
+  { id:'m17', tab:'last', start:9,  count:1,  min:7,  title:'🏆 آخر سنة: النقل — NW ضد فوجل', sub:'12,200 ضد 7,800' },
+  { id:'m18', tab:'fx',   start:7,  count:3,  min:3,  title:'📐 بطاقات: طرق النقل الثلاثة + قواعده + MODI', sub:'3 بطاقات' },
+  { id:'m19', tab:'last', start:7,  count:1,  min:5,  title:'🕸️ آخر سنة: شجرة التوصيل الصغرى (MST)', sub:'6 حواف · 360 كم · 810,000 جنيه' },
+  { id:'m20', tab:'mock', start:14, count:1,  min:5,  title:'🕸️ المتوقع: MST (30 كم)', sub:'نفس الفكرة بأرقام أسهل' },
+  { id:'m21', tab:'fx',   start:19, count:1,  min:2,  title:'⚠️ بطاقة الأخطاء الثمانية قبل الامتحان', sub:'دي اللي بتضيّع درجات — اقرأها مرتين' },
+  { id:'m22', tab:'quiz', count:8,   min:6,  title:'⚡ تدريب سريع: 8 أسئلة على كل حاجة', sub:'عشوائي · تصحيح فوري · شرح لكل إجابة' }
+];
+
+let justDoneId = null;
+function missionById(id){ return MISSIONS.find(m => m.id === id) || null; }
+function activeMission(){ return ST.active ? missionById(ST.active) : null; }
+function nextUndone(){ return MISSIONS.find(m => !ST.miss[m.id]) || null; }
+function fmtMins(n){
+  if(n < 60) return n + ' دقيقة';
+  const h = Math.floor(n / 60), m = n % 60;
+  return h + ' ساعة' + (m ? ' و' + m + ' دقيقة' : '');
+}
+
+function updateMissionBar(){
+  const bar = $('#missionBar'), m = activeMission();
+  if(!bar) return;
+  bar.hidden = !m;
+  document.body.classList.toggle('mission-on', !!m);
+  if(m){
+    $('#mbTitle').textContent = m.title;
+    $('#mbDone').textContent = '✅ خلصت';
+  }
+}
+
+function startMission(id){
+  const m = missionById(id); if(!m) return;
+  ST.active = id; justDoneId = null; save();
+  if(m.tab === 'fx'){
+    fxFilter = 'all'; fxIdx = Math.min(m.start || 0, Math.max(0, FX.length - 1)); fxFlip = false;
+  }
+  if(m.tab === 'last' || m.tab === 'mock'){ ST[m.tab + 'Idx'] = m.start || 0; save(); }
+  if(m.tab === 'quiz'){ startQuiz(m.count || 8); }
+  setTab(m.tab);
+  updateMissionBar();
+  scrollTop();
+}
+
+function completeMission(silent){
+  const m = activeMission(); if(!m) return;
+  ST.miss[m.id] = true; ST.active = null; save();
+  updateMissionBar();
+  if(silent) return;
+  justDoneId = m.id;
+  setTab('now');
+  scrollTop();
+}
+
+function exitMission(){
+  ST.active = null; save();
+  updateMissionBar();
+  if(curTab === 'now') renderHome();
+}
+
+/* ============================================================
+   الرئيسية — «دلوقتي»
+   ============================================================ */
+function renderHome(){
+  const total = MISSIONS.length;
+  const doneCount = MISSIONS.filter(m => ST.miss[m.id]).length;
+  const remaining = MISSIONS.filter(m => !ST.miss[m.id]);
+  const remMin = remaining.reduce((a, m) => a + m.min, 0);
+  const pct = total ? Math.round(doneCount / total * 100) : 0;
+
+  const bar = $('#homeBar'); if(bar) bar.style.width = pct + '%';
+  const hd = $('#homeDone'); if(hd) hd.textContent = `خلصت ${doneCount} من ${total} مهمة`;
+  const hl = $('#homeLeft'); if(hl) hl.textContent = doneCount === total ? 'كله خلص 🎉' : `فاضلك ≈ ${fmtMins(remMin)}`;
+
+  const known = FX.filter(c => ST.fx[c.id]).length;
+  const hs = $('#homeStats');
+  if(hs) hs.textContent = `📐 بطاقات عرفتهم: ${known} من ${FX.length} · ⚡ أحسن نتيجة تدريب: ${ST.quizBest} / 8`;
+
+  const db = $('#doneBanner');
+  if(db){
+    if(justDoneId){
+      const dm = missionById(justDoneId);
+      const nx = nextUndone();
+      db.hidden = false;
+      db.innerHTML = `🎉 تمام! خلصت «${esc(dm ? dm.title : '')}».` + (nx ? ` الجاية: <b>${esc(nx.title)}</b> — اضغط الزرار تحت.` : ' ودي كانت آخر مهمة!');
+    }else{ db.hidden = true; db.innerHTML = ''; }
+  }
+
+  const nc = $('#nextCard');
+  if(nc){
+    const act = activeMission();
+    const m = act || nextUndone();
+    if(!m){
+      nc.innerHTML = `<div class="eyebrow">🎉 خلصت كل المهام</div>
+        <h2>برافو عليك! خلصت الـ ${total} مهمة</h2>
+        <p class="mut">حلّيت امتحانين، راجعت كل البطاقات، واتدربت. راجع بس البطاقات اللي «محتاج أراجعها»، ونم بدري — إنت جاهز.</p>`;
+    }else if(act){
+      nc.innerHTML = `<div class="eyebrow">🎯 إنت في نص مهمة</div>
+        <h2>${esc(m.title)}</h2>
+        <p class="mut">${esc(m.sub || '')} · ≈ ${m.min} دقايق</p>
+        <button class="btn primary big" id="startNext" type="button">▶ كمّل المهمة</button>`;
+    }else{
+      const num = MISSIONS.indexOf(m) + 1;
+      nc.innerHTML = `<div class="eyebrow">المهمة الجاية · خطوة ${num} من ${total}</div>
+        <h2>${esc(m.title)}</h2>
+        <p class="mut">${esc(m.sub || '')} · ≈ ${m.min} دقايق</p>
+        <button class="btn primary big" id="startNext" type="button">▶ يلا نبدأ (${m.min} د)</button>`;
+    }
+    const sn = $('#startNext');
+    if(sn) sn.onclick = () => { const mm = activeMission() || nextUndone(); if(mm) startMission(mm.id); };
+  }
+
+  const list = $('#allList');
+  if(list){
+    list.innerHTML = MISSIONS.map((m, i) => `<button class="mlist ${ST.miss[m.id] ? 'done' : ''}" type="button" data-mid="${m.id}">
+        <span class="ml-num">${ST.miss[m.id] ? '✅' : (i + 1)}</span>
+        <span class="ml-txt">${esc(m.title)}<small>${m.min} دقايق · ${m.tab === 'fx' ? 'بطاقات قوانين' : m.tab === 'quiz' ? 'تدريب' : m.tab === 'last' ? 'امتحان آخر سنة' : 'امتحان متوقع'}</small></span>
+      </button>`).join('') + `<button class="btn ghost wide" id="resetBtn" type="button">🗑 تصفير كل التقدم</button>`;
+    const sb = $('#showAllBtn');
+    if(sb) sb.textContent = list.hidden ? `📋 شوف كل المهام (${total})` : '🙈 اقفل قائمة المهام';
+  }
+}
+
+/* ============================================================
+   فلاش كارد القوانين
+   ============================================================ */
+let fxFilter = 'all', fxIdx = 0, fxFlip = false;
+
+function fxList(){
+  if(fxFilter === 'todo') return FX.filter(c => !ST.fx[c.id]);
+  if(fxFilter === 'done') return FX.filter(c => !!ST.fx[c.id]);
+  return FX;
+}
+function renderFxChips(){
+  const todo = FX.filter(c => !ST.fx[c.id]).length;
+  const done = FX.filter(c => ST.fx[c.id]).length;
+  $$('#fxChips .chip').forEach(b => {
+    const f = b.dataset.f;
+    b.classList.toggle('active', f === fxFilter);
+    b.textContent = f === 'all' ? `الكل (${FX.length})` : f === 'todo' ? `مش متأكد (${todo})` : `عرفت (${done})`;
+  });
+}
+function renderFx(){
+  renderFxChips();
+  const list = fxList();
+  const card = $('#fxCard'), ans = $('#fxA');
+  if(!card || !ans) return;
+  if(!list.length){
+    fxIdx = 0; fxFlip = false;
+    card.classList.remove('flipped');
+    $('#fxTag').textContent = '';
+    $('#fxQ').textContent = '';
+    $('#fxHint').textContent = fxFilter === 'todo' ? '🎉 مفيش بطاقات «مش متأكد» — كله عرفتهم!' : (fxFilter === 'done' ? 'لسه مفيش بطاقات علّمتها «عرفت» — ابدأ من «الكل».' : 'مفيش بطاقات.');
+    ans.hidden = true; ans.innerHTML = '';
+    $('#fxActions').hidden = true;
+    $('#fxCount').textContent = '0 / 0';
+    $('#fxPrev').disabled = true; $('#fxNext').disabled = true;
+    return;
+  }
+  $('#fxPrev').disabled = false; $('#fxNext').disabled = false;
+  fxIdx = ((fxIdx % list.length) + list.length) % list.length;
+  const c = list[fxIdx];
+  $('#fxTag').textContent = `بطاقة ${fxIdx + 1} من ${list.length}` + (fxFilter === 'todo' ? ' · مش متأكد' : fxFilter === 'done' ? ' · عرفت' : '');
+  $('#fxQ').textContent = c.q;
+  ans.innerHTML = c.a;
+  ans.querySelectorAll('table.tbl').forEach(t => {
+    if(t.parentElement && !t.parentElement.classList.contains('tbl-wrap')){
+      const w = document.createElement('div'); w.className = 'tbl-wrap';
+      t.parentNode.insertBefore(w, t); w.appendChild(t);
+    }
+  });
+  card.classList.toggle('flipped', fxFlip);
+  ans.hidden = !fxFlip;
+  $('#fxHint').textContent = fxFlip ? '👆 اضغط على السؤال تقفل الإجابة' : '👆 اضغط لكشف الإجابة';
+  $('#fxActions').hidden = !fxFlip;
+  $('#fxCount').textContent = `${fxIdx + 1} / ${list.length}`;
+}
+function fxMark(known){
+  const list = fxList(); if(!list.length) return;
+  const c = list[fxIdx]; if(!c) return;
+  ST.fx[c.id] = known ? 1 : 0; save();
+  fxFlip = false;
+  if(fxFilter === 'all') fxIdx = fxIdx + 1;
+  renderFx();
+  if(curTab === 'now') renderHome();
+}
+/* ============================================================
+   الامتحانات — سؤال واحد في المرة
+   ============================================================ */
+function parseSteps(tplId){
+  const tpl = document.getElementById(tplId);
+  const steps = [];
+  if(!tpl || !tpl.content) return steps;
+  $$('article.exam-q', tpl.content).forEach(a => {
+    const qnumEl = a.querySelector('h2 .qnum');
+    const h2El = a.querySelector('h2');
+    const qnum = qnumEl ? qnumEl.textContent.trim() : '';
+    const h2 = h2El ? h2El.textContent.replace(qnum, '').trim() : '';
+    let curH3 = '';
+    Array.from(a.children).forEach(el => {
+      if(el.tagName === 'H3'){ curH3 = el.textContent.trim(); }
+      else if(el.classList && el.classList.contains('q-block')){
+        steps.push({ qnum: qnum, h2: h2, h3: curH3, html: el.innerHTML });
+      }
+    });
+  });
+  return steps;
+}
+const EXAMS = { last: parseSteps('tpl-last'), mock: parseSteps('tpl-mock') };
+
+function examEndIndex(tab, m){
+  if(!m || m.tab !== tab || typeof m.start !== 'number') return -1;
+  return m.start + (m.count || 1) - 1;
+}
+
+function renderExam(tab){
+  const steps = EXAMS[tab] || [];
+  const card = $('#' + tab + 'Step');
+  if(!card) return;
+  if(!steps.length){ card.innerHTML = '<p class="mut">مفيش أسئلة.</p>'; return; }
+  let i = Math.max(0, Math.min(ST[tab + 'Idx'] | 0, steps.length - 1));
+  ST[tab + 'Idx'] = i; save();
+  const s = steps[i];
+
+  card.className = 'step-card';
+  card.innerHTML = '';
+  const head = document.createElement('div'); head.className = 'step-head';
+  head.innerHTML = `<span class="step-tag">${esc(s.qnum || '')}${s.qnum && s.h2 ? ' · ' : ''}${esc(s.h2)}</span>` + (s.h3 ? `<span class="step-sub">${esc(s.h3)}</span>` : '');
+  const body = document.createElement('div'); body.className = 'step-body';
+  body.innerHTML = s.html;
+  const d = body.querySelector('details.ans'); if(d) d.open = false;
+  card.appendChild(head); card.appendChild(body);
+
+  const cnt = $('#' + tab + 'Count'); if(cnt) cnt.textContent = `سؤال ${i + 1} من ${steps.length}`;
+  const bar = $('#' + tab + 'Bar'); if(bar) bar.style.width = Math.round((i + 1) / steps.length * 100) + '%';
+
+  const rb = $('#' + tab + 'Reveal');
+  if(rb){ rb.textContent = '👀 شوف الحل'; rb.classList.add('primary'); }
+
+  const nb = $('#' + tab + 'Next');
+  if(nb){
+    const m = activeMission();
+    const end = examEndIndex(tab, m);
+    nb.classList.remove('primary', 'good');
+    if(end >= 0 && i === end){
+      nb.textContent = '✅ خلصت المهمة'; nb.classList.add('good'); nb.dataset.done = '1';
+    }else{
+      nb.dataset.done = '';
+      if(i === steps.length - 1){ nb.textContent = '🔁 من الأول'; }
+      else nb.textContent = 'اللي بعده ←';
+    }
+  }
+  const pb = $('#' + tab + 'Prev'); if(pb) pb.disabled = (i === 0);
+}
+
+function scrollToCard(tab){
+  const el = $('#' + tab + 'Step'); if(!el) return;
+  const topBar = document.querySelector('.top');
+  const off = (topBar ? topBar.offsetHeight : 100) + 10;
+  const y = el.getBoundingClientRect().top + window.scrollY - off;
+  try{ window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); }catch(e){ window.scrollTo(0, Math.max(0, y)); }
+}
+
+function revealStep(tab){
+  const card = $('#' + tab + 'Step'); if(!card) return;
+  const open = card.classList.toggle('revealed');
+  const d = card.querySelector('details.ans'); if(d) d.open = open;
+  const rb = $('#' + tab + 'Reveal');
+  if(rb){
+    rb.textContent = open ? '🙈 اقفل الحل' : '👀 شوف الحل';
+    rb.classList.remove('primary'); rb.classList.add(open ? 'soft' : 'primary');
+    if(open) rb.classList.remove('soft');
+  }
+  if(open){
+    const r = d ? d.getBoundingClientRect() : null;
+    if(r && r.top > window.innerHeight * 0.55){
+      const off = (document.querySelector('.top') ? document.querySelector('.top').offsetHeight : 100) + 10;
+      const y = r.top + window.scrollY - off;
+      try{ window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); }catch(e){ window.scrollTo(0, Math.max(0, y)); }
+    }
+  }
+}
+
+function stepExam(tab, dir){
+  const steps = EXAMS[tab] || []; if(!steps.length) return;
+  let i = ST[tab + 'Idx'] | 0;
+  if(dir < 0){ if(i <= 0) return; i -= 1; }
+  else { i = (i >= steps.length - 1) ? 0 : i + 1; }
+  ST[tab + 'Idx'] = i; save();
+  renderExam(tab);
+  scrollToCard(tab);
+}
+
+/* ============================================================
+   التدريب السريع — 8 أسئلة عشوائية
+   ============================================================ */
+const QUIZ = [
+  { q:'في مسألة Max، إمتى نوقف السمبلكس؟',
+    opts:['لما كل قيم <bdi>Cj−Zj ≤ 0</bdi>','لما كل قيم <bdi>Cj−Zj ≥ 0</bdi>','لما <bdi>RHS</bdi> تبقى أكبر من <bdi>Zj</bdi>','بعد 3 جداول بالظبط'], a:0,
+    ex:'في Max بنوقف لما مفيش قيمة موجبة في Cj−Zj (يعني كلها ≤ 0). في Min العكس: نتوقف لما كلها ≥ 0.' },
+  { q:'سعر الظل لمورد معيّن (في مسألة Max) بناخده منين؟',
+    opts:['القيمة المطلقة لـ Cj−Zj تحت عمود الـ Slack بتاعه في الجدول النهائي','قيمة RHS في الصف الأول','أكبر رقم في عمود الدخول','مجموع الزوايا'], a:0,
+    ex:'مثالنا: تحت S₁ = −10 وتحت S₂ = −20 → أسعار الظل 10 و20. ولو الـ Slack نفسه > 0 في الحل النهائي يبقى سعر الظل = 0.' },
+  { q:'في Primal (Max) فيه قيد من نوع ≥. المتغير المقابل له في الـ Dual يكون…',
+    opts:['≤ 0','≥ 0','= 0 دايمًا','مش موجود'], a:0,
+    ex:'قيد ≤ في Max → متغير Dual ≥ 0. قيد ≥ في Max → متغير Dual ≤ 0 (أو نخليه Y′ = −Y ≥ 0).' },
+  { q:'مسألة نقل فيها 3 مصادر و3 مقاصد. عدد الخلايا الأساسية في الحل = …',
+    opts:['5','6','9','3'], a:0,
+    ex:'m + n − 1 = 3 + 3 − 1 = 5. لو الحل طلع بأقل من 5 خلايا → تحلل (Degeneracy) ونضيف خلية صفرية.' },
+  { q:'أنهي طريقة نقل بتتجاهل التكاليف خالص؟',
+    opts:['الركن الشمالي الغربي (NW)','أقل تكلفة (Least Cost)','فوجل (Vogel)','MODI'], a:0,
+    ex:'NW بتوزّع حسب الموقع بس. عشان كده تكلفتها غالبًا أعلى — في مثالنا: NW = 3690 بينما Least Cost و Vogel = 1890.' },
+  { q:'غرامة فوجل (Vogel) هي…',
+    opts:['الفرق بين أقل تكلفتين في الصف أو العمود','مجموع أقل تكلفتين','الفرق بين أكبر وأقل تكلفة','تكلفة الخلية نفسها'], a:0,
+    ex:'نحسب لكل صف وعمود الفرق بين أقل تكلفتين → ناخد أكبر فرق → نوزّع على أرخص خلية فيه، ونكرر.' },
+  { q:'في MODI، إمتى يكون الحل أمثل؟',
+    opts:['لما كل قيم Δ ≥ 0','لما كل قيم Δ ≤ 0','لما مجموع R+K = 0','لما الخلايا تبقى m+n'], a:0,
+    ex:'Δ = Cij − (Rᵢ + Kⱼ) للخلايا غير الأساسية. كلها ≥ 0 → أمثل. لو فيه Δ سالب → حلقة (+ و−) ونحسّن.' },
+  { q:'معيار Maximin معناه…',
+    opts:['أعلى قيمة من أقل قيمة لكل بديل (متشائم)','أعلى قيمة من أعلى قيمة لكل بديل','أقل ندم','متوسط الصف'], a:0,
+    ex:'Maximin = أكبر الأقل (متشائم). Maximax = أكبر الأكبر (متفائل).' },
+  { q:'في جدول القرارات بتاعنا: <bdi>A1 = [40, 70, 90]</bdi>، <bdi>A2 = [20, 80, 110]</bdi>، <bdi>A3 = [50, 60, 80]</bdi>، <bdi>A4 = [35, 68, 100]</bdi>. معيار Laplace يختار…',
+    opts:['A2 بمتوسط 70','A1 بمتوسط 66.67','A4 بمتوسط 67.67','A3 بمتوسط 63.33'], a:0,
+    ex:'Laplace = مجموع الصف ÷ عدد الحالات: A1 = 200/3 = 66.67، A2 = 210/3 = 70، A3 = 190/3 = 63.33، A4 = 203/3 = 67.67 → A2.' },
+  { q:'معيار Minimax Regret (سافاج) بيختار البديل اللي…',
+    opts:['أقل «أكبر ندم»','أكبر «أكبر ندم»','أعلى ربح متوقع','أقل ربح'], a:0,
+    ex:'الندم = أعلى قيمة في العمود − قيمة الخلية، وبعدين ناخد أكبر ندم لكل بديل ونختار الأقل. في جدولنا: A4 (15).' },
+  { q:'لعبة فيها <bdi>MaxMin = 6</bdi> و <bdi>MinMax = 12</bdi>. إيه الحكم؟',
+    opts:['مفيش نقطة سرج → استراتيجية مختلطة','فيه نقطة سرج وقيمة اللعبة 6','فيه نقطة سرج وقيمة اللعبة 12','اللعبة مش صالحة'], a:0,
+    ex:'السرج لما MaxMin = MinMax بس. هنا 6 ≠ 12 → مفيش سرج → مختلطة.' },
+  { q:'في اللعبة <bdi>[[5, 12], [14, 6]]</bdi>: قيمة اللعبة <bdi>V = …</bdi>',
+    opts:['9.2','8.8','6','12'], a:0,
+    ex:'p = 8/15، T = 2/5، V = 6 + 6(8/15) = 9.2. (الرقم 8.8 بتاع مثال تاني مختلف — متخلطش بينهم.)' },
+  { q:'<bdi>λ = 4</bdi> عميل/ساعة و <bdi>μ = 6</bdi> عميل/ساعة. متوسط الانتظار في الطابور <bdi>Wq = …</bdi>',
+    opts:['20 دقيقة','30 دقيقة','10 دقايق','ساعة'], a:0,
+    ex:'Wq = 1/(6−4) − 1/6 = 1/2 − 1/6 = 1/3 ساعة = 20 دقيقة. والزمن الكلي Ws = 1/(6−4) = 1/2 ساعة = 30 دقيقة.' },
+  { q:'في مسألة الطوابير: 4 عملاء/ساعة، 10 ساعات عمل، تكلفة انتظار 25 جنيه/ساعة، <bdi>Ws = 1/2</bdi> ساعة. تكلفة الانتظار اليومية = …',
+    opts:['500 جنيه','250 جنيه','1000 جنيه','125 جنيه'], a:0,
+    ex:'25 × 4 × 10 × (1/2) = 500 جنيه/يوم. لو μ بقت 8 (Ws = 1/4) تبقى 250 جنيه.' },
+  { q:'شبكة فيها 6 عُقد. شجرة التوصيل الصغرى (MST) لازم تحتوي على كام حافة؟',
+    opts:['5','6','4','12'], a:0,
+    ex:'n − 1 = 6 − 1 = 5 حواف.' },
+  { q:'أطوال MST في سؤالنا: 5 + 5 + 6 + 7 + 7. الطول الكلي = …',
+    opts:['30 كم','25 كم','36 كم','32 كم'], a:0,
+    ex:'5 + 5 + 6 + 7 + 7 = 30 كم. لو الكيلومتر بـ 1500 جنيه تبقى التكلفة 45,000 جنيه.' },
+  { q:'E(X) للطلب (10، 11، 12، 13) باحتمالات (0.2، 0.3، 0.4، 0.1) = …',
+    opts:['11.4','11','12','10.5'], a:0,
+    ex:'10(0.2) + 11(0.3) + 12(0.4) + 13(0.1) = 2 + 3.3 + 4.8 + 1.3 = 11.4 وحدة.' },
+  { q:'في البرمجة الخطية: <bdi>Max Z = 40X₁ + 30X₂</bdi> مع <bdi>2X₁+X₂ ≤ 16</bdi>، <bdi>X₁+X₂ ≤ 10</bdi>. الحل الأمثل <bdi>(X₁, X₂)</bdi> و <bdi>Z = …</bdi>',
+    opts:['(6, 4) و Z = 360','(8, 0) و Z = 320','(0, 10) و Z = 300','(4, 6) و Z = 340'], a:0,
+    ex:'الرؤوس: (0,0)=0، (8,0)=320، (6,4)=360، (0,10)=300 → الأمثل X₁=6، X₂=4، Z=360.' },
+  { q:'أسعار الظل للموردين في مسألة المصنع (<bdi>2X₁+X₂ ≤ 16</bdi>، <bdi>X₁+X₂ ≤ 10</bdi>) = …',
+    opts:['10 و 20','20 و 10','5 و 10','16 و 10'], a:0,
+    ex:'من الجدول النهائي: Cj−Zj تحت S₁ = −10 وتحت S₂ = −20 → 10 (التصنيع) و20 (التجميع)، و16(10)+10(20) = 360 = Z.' },
+  { q:'مسألة Max فيها قيد ≥. أنهي طريقة أنسب حل مباشر في المنهج؟',
+    opts:['الحل البياني (الرسم)','السمبلكس القياسي','الثنائية فقط','مفيش حل'], a:0,
+    ex:'الحل البياني بيشتغل مع ≥ عادي (المنطقة فوق/يمين الخط). السمبلكس القياسي محتاج قيود ≤ الأول.' }
+];
+
+const quiz = { active:false, qs:[], i:0, score:0, answered:false, chosen:-1, count:8 };
+
+function startQuiz(n){
+  const count = Math.max(1, Math.min(n || 8, QUIZ.length));
+  quiz.qs = shuffle(QUIZ).slice(0, count).map(q => ({
+    q: q.q, ex: q.ex,
+    opts: shuffle(q.opts.map((t, k) => ({ t: t, ok: k === q.a })))
+  }));
+  quiz.active = true; quiz.i = 0; quiz.score = 0; quiz.answered = false; quiz.chosen = -1; quiz.count = count;
+  renderQuiz();
+}
+function answerQuiz(k){
+  if(!quiz.active || quiz.answered) return;
+  const q = quiz.qs[quiz.i];
+  quiz.answered = true; quiz.chosen = k;
+  if(q.opts[k] && q.opts[k].ok) quiz.score++;
+  renderQuiz();
+}
+function nextQuiz(){
+  if(!quiz.active) return;
+  if(quiz.i < quiz.qs.length - 1){
+    quiz.i++; quiz.answered = false; quiz.chosen = -1; renderQuiz();
+  }else{
+    finishQuiz();
+  }
+}
+function finishQuiz(){
+  quiz.active = false;
+  const total = quiz.qs.length, score = quiz.score;
+  if(score > ST.quizBest) ST.quizBest = score;
+  const m = activeMission();
+  let nextM = null;
+  if(m && m.tab === 'quiz'){ completeMission(true); justDoneId = m.id; nextM = nextUndone(); }
+  save();
+  const pct = total ? Math.round(score / total * 100) : 0;
+  const msg = pct === 100 ? 'كامل العدد! 🔥' : pct >= 75 ? 'جامد جدًا! 💪' : pct >= 50 ? 'حلو — كمّل، وابقى راجع البطاقات.' : 'مش مشكلة — ده تدريب. راجع البطاقات وجرّب تاني.';
+  const box = $('#quizBox'); if(!box) return;
+  box.innerHTML = `<div class="card quiz-result">
+      <div class="eyebrow">⚡ خلصت التدريب</div>
+      <div class="big-score">${score} / ${total}</div>
+      <p>${msg}</p>
+      <p class="mut small">أحسن نتيجة ليك: ${ST.quizBest} / ${total}</p>
+      ${nextM ? `<button class="btn primary big" id="qNextMission" type="button">🏠 المهمة الجاية: ${esc(nextM.title)}</button>` : ''}
+      <button class="btn soft big" id="qAgain" type="button" style="margin-top:8px">🔁 8 أسئلة تانية</button>
+    </div>`;
+  const ag = $('#qAgain'); if(ag) ag.onclick = () => { startQuiz(8); scrollTop(); };
+  const qn = $('#qNextMission'); if(qn) qn.onclick = () => { setTab('now'); scrollTop(); };
+}
+function renderQuiz(){
+  const box = $('#quizBox'); if(!box) return;
+  if(quiz.active){
+    const q = quiz.qs[quiz.i];
+    const pct = Math.round(quiz.i / quiz.qs.length * 100);
+    let html = `<div class="quiz-top"><span class="counter">سؤال ${quiz.i + 1} من ${quiz.qs.length}</span><span class="counter">✅ ${quiz.score} صح</span></div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="card">
+      <div class="quiz-q">${q.q}</div>
+      <div class="opts">`;
+    q.opts.forEach((o, k) => {
+      let cls = 'opt';
+      if(quiz.answered){ if(o.ok) cls += ' right'; else if(k === quiz.chosen) cls += ' wrong'; }
+      html += `<button class="${cls}" type="button" data-oi="${k}" ${quiz.answered ? 'disabled' : ''}>${o.t}</button>`;
+    });
+    html += '</div>';
+    if(quiz.answered){
+      const ok = q.opts[quiz.chosen] && q.opts[quiz.chosen].ok;
+      const right = (q.opts.find(o => o.ok) || {}).t || '';
+      html += `<div class="explain ${ok ? 'good' : 'bad'}"><b>${ok ? '✔ صح!' : '✖ لأ، الصح: ' + right}</b><br>${q.ex}</div>
+        <button class="btn primary big" id="quizNext" type="button">${quiz.i === quiz.qs.length - 1 ? '🏁 شوف النتيجة' : 'السؤال الجاي ←'}</button>`;
+    }
+    html += '</div>';
+    box.innerHTML = html;
+    box.querySelectorAll('.opt').forEach(b => { b.onclick = () => answerQuiz(+b.dataset.oi); });
+    const nx = $('#quizNext'); if(nx) nx.onclick = nextQuiz;
+  }else{
+    box.innerHTML = `<div class="card quiz-result">
+        <div class="eyebrow">⚡ تدريب سريع</div>
+        <p>8 أسئلة عشوائية من كل المنهج · تصحيح فوري وشرح لكل إجابة.</p>
+        <p class="mut small">أحسن نتيجة: ${ST.quizBest} / 8</p>
+        <button class="btn primary big" id="qStart" type="button">▶ ابدأ 8 أسئلة</button>
+      </div>`;
+    const st = $('#qStart'); if(st) st.onclick = () => { startQuiz(8); scrollTop(); };
+  }
+}
+
+/* ============================================================
+   التبويبات + الثيم + المؤقت
+   ============================================================ */
+let curTab = 'now';
+function setTab(tab){
+  if(!document.getElementById('v-' + tab)) tab = 'now';
+  curTab = tab;
+  $$('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  $$('.view').forEach(v => v.classList.toggle('active', v.dataset.view === tab));
+  if(tab === 'now') renderHome();
+  else if(tab === 'fx') renderFx();
+  else if(tab === 'last' || tab === 'mock') renderExam(tab);
+  else if(tab === 'quiz') renderQuiz();
+}
+
+function applyTheme(){
+  document.documentElement.dataset.theme = ST.theme;
+  const b = $('#themeBtn');
+  if(b){
+    b.textContent = ST.theme === 'dark' ? '☀️' : '🌙';
+    b.setAttribute('aria-label', ST.theme === 'dark' ? 'التبديل للوضع الفاتح' : 'التبديل للوضع الداكن');
+  }
+}
+
+let tLeft = 0, tRunning = false, tInt = null;
+const T_DEFAULT = 120;
+function fmtT(s){ const m = Math.floor(s / 60), r = s % 60; return m + ':' + String(r).padStart(2, '0'); }
+function paintTimer(){
+  const b = $('#timerBtn'), txt = $('#timerTxt');
+  if(!b || !txt) return;
+  b.classList.toggle('running', tRunning);
+  txt.textContent = tRunning ? fmtT(tLeft) : '2:00';
+  b.setAttribute('aria-label', tRunning ? 'إيقاف المؤقت' : 'ابدأ مؤقت التركيز دقيقتين');
+}
+function timerStart(sec){
+  tLeft = sec || T_DEFAULT; tRunning = true;
+  if(tInt) clearInterval(tInt);
+  tInt = setInterval(timerTick, 1000);
+  const bn = $('#timerBanner'); if(bn) bn.hidden = true;
+  paintTimer();
+}
+function timerStop(){
+  tRunning = false;
+  if(tInt){ clearInterval(tInt); tInt = null; }
+  tLeft = 0; paintTimer();
+}
+function timerTick(){
+  if(!tRunning) return;
+  tLeft--;
+  if(tLeft <= 0){
+    tRunning = false;
+    if(tInt){ clearInterval(tInt); tInt = null; }
+    paintTimer();
+    const bn = $('#timerBanner'); if(bn) bn.hidden = false;
+  }else paintTimer();
+}
+
+/* ============================================================
+   ربط الأزرار والتشغيل
+   ============================================================ */
+function bind(){
+  $$('.tab').forEach(b => { b.onclick = () => { setTab(b.dataset.tab); scrollTop(); }; });
+
+  const th = $('#themeBtn'); if(th) th.onclick = () => { ST.theme = (ST.theme === 'dark') ? 'light' : 'dark'; save(); applyTheme(); };
+  const tb = $('#timerBtn'); if(tb) tb.onclick = () => { if(tRunning) timerStop(); else timerStart(T_DEFAULT); };
+  const ta = $('#tbAgain'); if(ta) ta.onclick = () => { timerStart(T_DEFAULT); };
+  const tc = $('#tbClose'); if(tc) tc.onclick = () => { const bn = $('#timerBanner'); if(bn) bn.hidden = true; };
+
+  const sb = $('#showAllBtn'); if(sb) sb.onclick = () => {
+    const l = $('#allList'); if(!l) return;
+    l.hidden = !l.hidden;
+    sb.textContent = l.hidden ? `📋 شوف كل المهام (${MISSIONS.length})` : '🙈 اقفل قائمة المهام';
+  };
+  const al = $('#allList'); if(al) al.addEventListener('click', e => {
+    const reset = e.target.closest('#resetBtn');
+    if(reset){
+      if(window.confirm('متأكد؟ هيتمسح كل التقدم: المهام + البطاقات + أحسن نتيجة.')){
+        const th = ST.theme;
+        ST = defaultState(); ST.theme = th; save();
+        fxFilter = 'all'; fxIdx = 0; fxFlip = false; justDoneId = null; quiz.active = false;
+        setTab('now'); updateMissionBar();
+      }
+      return;
+    }
+    const b = e.target.closest('[data-mid]');
+    if(b) startMission(b.dataset.mid);
+  });
+
+  const fxC = $('#fxCard');
+  if(fxC){
+    fxC.onclick = () => { if(!fxList().length) return; fxFlip = !fxFlip; renderFx(); };
+    fxC.onkeydown = e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); fxC.click(); } };
+  }
+  const fxA = $('#fxA'); if(fxA) fxA.addEventListener('click', e => e.stopPropagation());
+  $$('#fxChips .chip').forEach(b => { b.onclick = () => { fxFilter = b.dataset.f; fxIdx = 0; fxFlip = false; renderFx(); }; });
+  const fk = $('#fxKnow'); if(fk) fk.onclick = () => fxMark(true);
+  const fr = $('#fxRev'); if(fr) fr.onclick = () => fxMark(false);
+  const fp = $('#fxPrev'); if(fp) fp.onclick = () => { fxIdx -= 1; fxFlip = false; renderFx(); };
+  const fn = $('#fxNext'); if(fn) fn.onclick = () => { fxIdx += 1; fxFlip = false; renderFx(); };
+
+  ['last', 'mock'].forEach(tab => {
+    const prev = $('#' + tab + 'Prev'), next = $('#' + tab + 'Next'), rev = $('#' + tab + 'Reveal');
+    if(prev) prev.onclick = () => stepExam(tab, -1);
+    if(next) next.onclick = () => {
+      if(next.dataset.done === '1'){ completeMission(false); return; }
+      stepExam(tab, 1);
+    };
+    if(rev) rev.onclick = () => revealStep(tab);
+  });
+
+  const md = $('#mbDone'); if(md) md.onclick = () => completeMission(false);
+  const mx = $('#mbExit'); if(mx) mx.onclick = () => exitMission();
+
+  document.addEventListener('keydown', e => {
+    if(e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if(e.key === 'Escape'){ const bn = $('#timerBanner'); if(bn && !bn.hidden) bn.hidden = true; }
+  });
+}
+
+function init(){
+  applyTheme();
+  bind();
+  const m = activeMission();
+  if(m){
+    if(m.tab === 'fx') fxIdx = Math.min(m.start || 0, Math.max(0, FX.length - 1));
+    if(m.tab === 'last' || m.tab === 'mock'){ ST[m.tab + 'Idx'] = m.start || 0; save(); }
+    setTab(m.tab);
+  }else{
+    setTab('now');
+  }
+  updateMissionBar();
+  paintTimer();
+  window.__adhdBooted = true;
+}
+
+/* مقبض للتجربة والاختبار الآلي */
+window.__adhd = {
+  get ST(){ return ST; }, get FX(){ return FX; }, get EXAMS(){ return EXAMS; },
+  get QUIZ(){ return QUIZ; }, get MISSIONS(){ return MISSIONS; }, get quiz(){ return quiz; },
+  get fxIdx(){ return fxIdx; }, get curTab(){ return curTab; },
+  setFx: function(i, flip){ fxIdx = i; fxFlip = !!flip; renderFx(); },
+  gotoExam: function(tab, i){
+    if(EXAMS[tab] && i >= 0 && i < EXAMS[tab].length){ ST[tab + 'Idx'] = i; save(); setTab(tab); }
+  },
+  startMission: startMission, revealStep: revealStep, setTab: setTab, startQuiz: startQuiz
+};
+
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+})();
+
+</script>
+</body>
+</html>
+</body>
+</html>

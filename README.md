@@ -4,4 +4,8 @@
 
 **الرابط:** https://alifiberme-lang.github.io/asaleeb-kemia/
 
-الملفات: `index.html` (كل المحتوى في ملف واحد) + `VIDEOS/` (الفيديوهات) + `posters/` (صور الفيديوهات).
+**صفحة وضع التركيز (ADHD):** https://alifiberme-lang.github.io/asaleeb-kemia/adhd.html — مهام صغيرة خطوة بخطوة + مؤقت تركيز + بطاقات قوانين + امتحاني آخر سنة والمتوقع سؤال بسؤال + تدريب سريع.
+
+**صفحة باقي المنهج:** https://alifiberme-lang.github.io/asaleeb-kemia/chapters-2-6.html
+
+الملفات: `index.html` (كل المحتوى في ملف واحد) + `adhd.html` + `chapters-2-6.html` + `VIDEOS/` (الفيديوهات) + `posters/` (صور الفيديوهات).
